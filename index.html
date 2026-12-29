@@ -211,7 +211,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.65}
 .foot b{color:var(--quiet)}
 
-/* ===== 실측 5곳 전용: 2열 × 6행(페이지당 12곳) 그리드 + 페이지 번호 ===== */
+/* ===== 실측 11곳 전용: 2열 × 3행(페이지당 6곳) 그리드 + 페이지 번호 ===== */
 .badge-real{color:#D9FBE8;background:rgba(84,205,168,.18);border:1px solid rgba(127,230,196,.6)}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .c-sale{margin:2px 0 0;padding:3px 7px;border-radius:8px;background:var(--navy-bg);color:var(--navy-tx);font-size:12px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
@@ -796,7 +796,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   /* =========================================================
      2) 상태 · DOM
      ========================================================= */
-  var PAGE_SIZE = 12;   /* 2열 × 6행 = 한 페이지 12곳 */
+  var PAGE_SIZE = 6;    /* 2열 × 3행 = 한 페이지 6곳 */
   var state = { area: -1, type: 0, q: '', page: 1 };
   var grid = document.getElementById('grid');
   var emptyEl = document.getElementById('empty');
