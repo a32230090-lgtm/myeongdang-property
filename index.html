@@ -83,34 +83,110 @@ h1 span{font-weight:600;color:#F3D998;font-size:14.5px;margin-left:2px}
 .brand-sub{margin:2px 0 0;font-size:11.5px;color:#BFD9CE}
 .secret-badge{margin:0;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(217,164,65,.16);border:1px solid rgba(237,196,113,.6);color:#FFE1A1;font-size:12px;font-weight:700;white-space:nowrap}
 .search-wrap{margin-top:11px;position:relative;display:flex;align-items:center}
-#q{width:100%;height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:#fff;color:#10201A;padding:0 44px 0 99px;font-size:16px;font-weight:600;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.18);text-overflow:ellipsis}
-#q::placeholder{color:#7C8D86;font-weight:500;font-size:13.5px}
+#q{width:100%;height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:#fff;color:#10201A;padding:0 44px 0 44px;font-size:16px;font-weight:600;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.18);text-overflow:ellipsis}
+#q::placeholder{color:#7C8D86;font-weight:500;font-size:13px}
 #q:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(217,164,65,.35)}
 .s-ic{position:absolute;left:13px;width:20px;height:20px;color:#0D5A47;pointer-events:none}
-/* 검색 기준 선택 드롭다운 (검색바 안쪽 왼쪽 · 오른쪽 얇은 세로 구분선) */
-.scope-wrap{position:absolute;left:7px;top:50%;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;z-index:2}
-.scope-sel{pointer-events:auto;-webkit-appearance:none;appearance:none;width:84px;height:34px;margin:0;padding:0 19px 0 7px;border:0;border-radius:9px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%230D5A47' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6px center;background-size:11px 11px;color:#0D5A47;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:34px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.scope-sel:focus-visible{box-shadow:0 0 0 2px rgba(217,164,65,.65);background-color:#F1F5F2}
-.scope-div{display:block;width:1px;height:22px;background:rgba(13,90,71,.22);margin-left:1px;flex:none}
-@media (max-width:560px){#q::placeholder{font-size:12px}}
-@media (max-width:380px){#q{padding-left:85px;padding-right:40px}.scope-wrap{left:4px}.scope-sel{width:76px;padding:0 16px 0 4px;font-size:12.5px;background-position:right 3px center}#q::placeholder{font-size:11.5px}}
+@media (max-width:560px){#q{padding-left:38px;padding-right:36px}#q::placeholder{font-size:11.5px}}
+@media (max-width:380px){#q{padding-left:36px;padding-right:32px}#q::placeholder{font-size:11px}}
 .q-clear{position:absolute;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:#EDF3EF;color:#40554D;font-size:15px;font-weight:700}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 
-/* ---------- 필터 ---------- */
-main.wrap{padding-top:12px;padding-bottom:40px}
-.f-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.f-row + .f-row{margin-top:7px}
-.f-label{font-size:11.5px;font-weight:800;color:var(--faint);margin-right:2px;letter-spacing:.02em}
-.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--quiet);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
-.chip b{font-weight:800;font-size:12px;opacity:.8}
-.chip:hover{border-color:var(--gold-bright)}
-.chip[aria-pressed="true"]{background:var(--key);color:#fff;border-color:var(--key);box-shadow:0 3px 8px rgba(11,74,59,.25)}
-.chip[aria-pressed="true"] b{opacity:.95}
-#typeRow .chip[data-type="1"][aria-pressed="true"]{background:#0D5A47;border-color:#0D5A47}
-#typeRow .chip[data-type="2"][aria-pressed="true"]{background:#1E3A5F;border-color:#1E3A5F}
-#typeRow .chip[data-type="4"][aria-pressed="true"]{background:#9A6714;border-color:#9A6714}
-#typeRow .chip[data-type="8"][aria-pressed="true"]{background:#62418F;border-color:#62418F}
+/* ---------- 알약형 필터 바 (명당 포레스트 그린 #0F3A2B + 골드 #C9A44C / #D4AF37) ---------- */
+main.wrap{padding-top:12px;padding-bottom:108px}
+.pillbar-wrap{position:relative;margin-top:9px}
+.pillbar{display:flex;align-items:center;gap:7px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 5px;margin:0 -2px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.pillbar::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(15,58,43,.14);background:#fff;color:#123B2C;font-size:13.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.pill .pin{font-size:13px;line-height:1}
+.pill .chev{width:12px;height:12px;flex:none;opacity:.72;transition:transform .15s}
+.pill:hover{border-color:#C9A44C}
+.pill[aria-expanded="true"]{border-color:#C9A44C;box-shadow:0 0 0 2px rgba(212,175,55,.45)}
+.pill[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.pill.active{background:#0F3A2B;color:#F3D998;border-color:#D4AF37;box-shadow:0 0 0 1.5px #D4AF37,0 3px 9px rgba(0,0,0,.28)}
+.pill.active .chev{opacity:.95}
+.pill .pcount{font-size:11.5px;font-weight:800;color:#84560A;background:#FBF0DC;border-radius:999px;padding:2px 6px;line-height:1.2}
+.pill.active .pcount{color:#0F3A2B;background:#F0D18A}
+@media (max-width:400px){.pill{height:36px;padding:0 12px;font-size:13px}}
+
+/* ---------- 알약 필터 팝업 / 바텀시트 ---------- */
+.pill-scrim{position:fixed;inset:0;background:rgba(8,20,16,.55);opacity:0;pointer-events:none;transition:opacity .18s;z-index:90}
+.pill-scrim.show{opacity:1;pointer-events:auto}
+.pill-panel{position:fixed;z-index:91;display:none;background:#fff;color:#10201A;border:1px solid rgba(15,58,43,.10);box-shadow:0 18px 50px rgba(8,25,18,.34);overflow:hidden}
+.pill-panel.open{display:block}
+.pill-panel .pp-inner{max-height:inherit;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pp-grab{display:none}
+@media (min-width:761px){
+  .pill-panel{width:300px;border-radius:16px;max-height:80vh;animation:pillFade .14s ease-out}
+  .pill-panel[data-kind="price"],.pill-panel[data-kind="size"]{width:372px}
+  .pill-panel[data-kind="cond"]{width:392px}
+}
+@media (max-width:760px){
+  .pill-panel{left:0;right:0;bottom:0;top:auto !important;width:auto !important;max-height:86vh;border-radius:20px 20px 0 0;animation:pillUp .22s ease-out}
+  .pill-panel .pp-inner{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .pp-grab{display:block;width:42px;height:4px;border-radius:999px;background:#D5DEDA;margin:9px auto 0}
+}
+@keyframes pillUp{from{transform:translateY(26px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes pillFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+.pp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 8px}
+.pp-title{margin:0;font-size:16px;font-weight:800;color:#0F3A2B;letter-spacing:-.02em}
+.pp-close{width:32px;height:32px;border-radius:50%;border:0;background:#F1F5F2;color:#40554D;font-size:14px;font-weight:800;display:grid;place-items:center}
+.pp-body{padding:2px 18px 18px}
+.q-clear:active,.pp-close:active{filter:brightness(.96)}
+
+/* 옵션 목록 (지역·거래·종류) */
+.pp-options{display:block}
+.pp-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-bottom:1px solid #EEF3F0;background:#fff;text-align:left;padding:12px 4px;font-size:14.5px;font-weight:700;color:#23362F;border-radius:0}
+.pp-opt:last-child{border-bottom:0}
+.pp-opt .pp-opt-r{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#6B7D75;font-weight:700}
+.pp-opt .pp-opt-r b{background:#F1F5F2;border-radius:999px;padding:2px 8px;font-weight:800}
+.pp-opt:hover{color:#0F3A2B}
+.pp-opt[aria-pressed="true"]{color:#0F3A2B;font-weight:800}
+.pp-opt[aria-pressed="true"] .pp-opt-r b{background:#0F3A2B;color:#F3D998}
+.pp-check{opacity:0;color:#C9A44C;font-weight:900;font-size:14px}
+.pp-check::before{content:"\2713"}
+.pp-opt[aria-pressed="true"] .pp-check{opacity:1}
+
+/* 범위 슬라이더 (보증금·월세·면적) */
+.rb + .rb{margin-top:15px}
+.rb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.rb-title{font-size:14.5px;font-weight:800;color:#10201A}
+.rb-all{border:0;background:transparent;color:#84560A;font-size:12.5px;font-weight:800;padding:3px 7px;border-radius:8px}
+.rb-all:hover{background:#FBF0DC}
+.rb-inputs{display:flex;align-items:center;gap:7px}
+.rb-box{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:4px;height:42px;border:1px solid #D8E1DD;border-radius:11px;padding:0 11px;background:#fff;transition:border-color .12s,box-shadow .12s}
+.rb-box:focus-within{border-color:#C9A44C;box-shadow:0 0 0 3px rgba(201,164,76,.22)}
+.rb-box input{flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#10201A;padding:0;-moz-appearance:textfield;appearance:textfield}
+.rb-box input::-webkit-outer-spin-button,.rb-box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.rb-box input::placeholder{color:#8A9B94;font-weight:600;font-size:14px}
+.rb-unit{flex:none;font-size:12.5px;font-weight:700;color:#6B7D75}
+.rb-tilde{flex:none;color:#8A9B94;font-weight:800}
+.dual{position:relative;height:38px;margin-top:5px}
+.dual-track{position:absolute;left:13px;right:13px;top:50%;height:4px;margin-top:-2px;border-radius:999px;background:#E2E8E5}
+.dual-fill{position:absolute;top:0;bottom:0;left:var(--lo,0%);right:var(--hr,0%);border-radius:999px;background:linear-gradient(90deg,#C9A44C 0%,#D4AF37 100%)}
+.dual input[type=range]{position:absolute;left:0;top:0;width:100%;height:38px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;pointer-events:none;outline:none;z-index:2}
+.dual input[type=range]::-webkit-slider-runnable-track{height:38px;background:transparent;border:0}
+.dual input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;width:26px;height:26px;margin-top:6px;border-radius:50%;background:#fff;border:2.5px solid #C9A44C;box-shadow:0 2px 7px rgba(15,58,43,.30);cursor:pointer}
+.dual input[type=range]::-moz-range-track{height:38px;background:transparent;border:0}
+.dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:21px;height:21px;border-radius:50%;background:#fff;border:2.5px solid #C9A44C;box-shadow:0 2px 7px rgba(15,58,43,.30);cursor:pointer}
+.dual input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(212,175,55,.35),0 2px 7px rgba(15,58,43,.30)}
+.dual .rng-lo{z-index:3}
+.dual .rng-hi{z-index:4}
+
+/* 실전 조건 체크 칩 */
+.pp-chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 4px}
+.pp-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #D8E1DD;background:#fff;color:#23362F;border-radius:999px;height:38px;padding:0 13px;font-size:13px;font-weight:700;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
+.pp-chip b{font-size:11.5px;font-weight:800;color:#84560A;background:#FBF0DC;border-radius:999px;padding:1px 6px}
+.pp-chip[aria-pressed="true"]{background:#0F3A2B;color:#F3D998;border-color:#D4AF37}
+.pp-chip[aria-pressed="true"] b{background:#F0D18A;color:#0F3A2B}
+
+/* 하단 버튼 */
+.pp-foot{display:flex;gap:8px;margin-top:16px}
+.pp-btn{flex:1 1 auto;height:48px;border-radius:13px;border:0;font-size:16px;font-weight:800;letter-spacing:-.01em;background:#0F3A2B;color:#fff;box-shadow:0 4px 12px rgba(15,58,43,.25)}
+.pp-btn:hover{background:#0B2F23}
+.pp-btn.ghost{flex:0 0 auto;padding:0 16px;background:#F1F5F2;color:#40554D;box-shadow:none;font-size:14px;font-weight:800;border:1px solid #D8E1DD}
+.pp-btn.ghost:hover{background:#E6EEE9}
 .res-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 2px 0;min-height:28px}
 .res{margin:0;font-size:13.5px;color:var(--quiet);font-weight:600;overflow-wrap:anywhere}
 .res b{color:var(--key2);font-size:16px;font-weight:800}
@@ -219,7 +295,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 /* ---------- 토스트·맨위로·푸터 ---------- */
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:#10201A;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;line-height:1.4;max-width:min(92vw,440px);text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-.to-top{position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;border:0;background:var(--key);color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:40}
+.to-top{position:fixed;right:16px;bottom:calc(max(18px, env(safe-area-inset-bottom)) + 72px);width:44px;height:44px;border-radius:50%;border:0;background:var(--key);color:#fff;font-size:18px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.28);z-index:40}
 .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.65}
 .foot b{color:var(--quiet)}
 
@@ -613,6 +689,14 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 .pc-reelwrap{display:flex;justify-content:center;align-items:center;padding:8px;border-radius:12px;background:radial-gradient(circle at 50% 30%,#123d31 0%,#081c17 100%);overflow:hidden}
 .pc-reel{display:block;width:100%;max-width:315px;height:auto;aspect-ratio:9/16;margin:0 auto;border-radius:10px;background:#081a15;object-fit:contain}
 @media (max-width:420px){.pc-tabs{gap:4px}.pc-tab{font-size:10.5px;padding:8px 2px;gap:2px;letter-spacing:-.02em}}
+
+/* ===== 우측 하단 고정 실시간문의 플로팅 버튼 (명당 포레스트 그린 + 골드) ===== */
+.float-chat{position:fixed;right:16px;bottom:max(18px, env(safe-area-inset-bottom));z-index:45;width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#0F3A2B;color:#FFE8B0;border:1.5px solid #D4AF37;box-shadow:0 6px 18px rgba(8,25,18,.38),0 0 0 3px rgba(212,175,55,.16);text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s}
+.float-chat:hover{transform:translateY(-2px);background:#0B2F23;box-shadow:0 10px 24px rgba(8,25,18,.45),0 0 0 3px rgba(212,175,55,.28);filter:none}
+.float-chat:focus-visible{outline:2.5px solid #D4AF37;outline-offset:2px}
+.float-chat svg{width:22px;height:22px;display:block;flex:none}
+.float-chat .fc-tx{font-size:9.5px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+@media (max-width:380px){.float-chat{width:58px;height:58px;right:12px}.float-chat .fc-tx{font-size:9px}.to-top{right:12px;bottom:calc(max(18px, env(safe-area-inset-bottom)) + 66px)}}
 </style>
 </head>
 <body>
@@ -629,18 +713,19 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       </div>
     </div>
     <div class="search-wrap" role="search">
-      <span class="scope-wrap">
-        <select id="qScope" class="scope-sel" aria-label="검색 기준">
-          <option value="all" selected>전체</option>
-          <option value="no">매물번호</option>
-          <option value="price">가격</option>
-          <option value="pyeong">평수</option>
-          <option value="cond">조건</option>
-        </select>
-        <span class="scope-div" aria-hidden="true"></span>
-      </span>
-      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="매물번호 · 평수 · 조건 · 가격 검색" title="예: 매물번호 101 · 10.46평 · 3.737×9.252m" aria-label="매물 검색 (예: 매물번호 100, 60평, 통임대)">
+      <svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16.5 16.5L21 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="매물번호 · 지역(동) · 키워드 검색 (예: 101, 복대동)" title="예: 101 · 복대동 · 10.46평 · 통임대" aria-label="매물 검색 (예: 매물번호 101, 복대동, 60평, 통임대)">
       <button type="button" id="qClear" class="q-clear" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="pillbar-wrap">
+      <div class="pillbar" id="pillBar" role="toolbar" aria-label="알약형 매물 필터">
+        <button type="button" class="pill" data-filter="area" aria-haspopup="dialog" aria-expanded="false" aria-controls="pillPanel"><span class="pin" aria-hidden="true">📍</span><span class="plabel">지역</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pill" data-filter="deal" aria-haspopup="dialog" aria-expanded="false" aria-controls="pillPanel"><span class="plabel">거래</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pill" data-filter="kind" aria-haspopup="dialog" aria-expanded="false" aria-controls="pillPanel"><span class="plabel">종류</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pill" data-filter="price" aria-haspopup="dialog" aria-expanded="false" aria-controls="pillPanel"><span class="plabel">금액</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pill" data-filter="size" aria-haspopup="dialog" aria-expanded="false" aria-controls="pillPanel"><span class="plabel">면적</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="pill" data-filter="cond" aria-haspopup="dialog" aria-expanded="false" aria-controls="pillPanel"><span class="pcount" hidden></span><span class="plabel">필터</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
     </div>
     <div class="h-quick">
       <a class="h-call" href="tel:043-266-6249"><span class="h-ic" aria-hidden="true">☎</span> 전화 상담 <b>043-266-6249</b></a>
@@ -661,8 +746,6 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 
 <main class="wrap">
   <section class="filters" aria-label="매물 필터">
-    <div class="f-row" id="areaRow" role="group" aria-label="동별 필터"></div>
-    <div class="f-row" id="typeRow" role="group" aria-label="유형 필터"></div>
     <div class="res-row">
       <p class="res" id="resLine" aria-live="polite"></p>
       <button type="button" id="resetBtn" class="reset-btn" hidden>필터 초기화</button>
@@ -705,6 +788,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 </main>
 
 <button type="button" class="to-top" id="toTop" aria-label="맨 위로" hidden>↑</button>
+<a class="float-chat" id="floatChat" href="https://pf.kakao.com/_lExfCG/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡 실시간문의"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H11l-4.6 3.6a.6.6 0 0 1-1-.5V16H6.5A2.5 2.5 0 0 1 4 13.5z" fill="currentColor"/><circle cx="8.5" cy="9.5" r="1.15" fill="#0F3A2B"/><circle cx="12" cy="9.5" r="1.15" fill="#0F3A2B"/><circle cx="15.5" cy="9.5" r="1.15" fill="#0F3A2B"/></svg><span class="fc-tx">실시간문의</span></a>
 
 <div class="scrim" id="scrim" hidden></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
@@ -730,6 +814,19 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   </div>
 </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===== 알약형 필터 팝업(데스크톱) / 바텀시트(모바일) ===== -->
+<div class="pill-scrim" id="pillScrim" hidden></div>
+<section class="pill-panel" id="pillPanel" role="dialog" aria-modal="false" aria-labelledby="pillPanelTitle">
+  <div class="pp-inner">
+    <div class="pp-grab" aria-hidden="true"></div>
+    <header class="pp-head">
+      <h3 class="pp-title" id="pillPanelTitle">필터</h3>
+      <button type="button" class="pp-close" id="pillClose" aria-label="필터 닫기">✕</button>
+    </header>
+    <div class="pp-body" id="pillBody"></div>
+  </div>
+</section>
 
 <!-- ===== 3D 공간 뷰어 모달 (현장 실측 3D · 외부 CDN 없는 canvas 렌더) ===== -->
 <div class="v3d" id="v3dModal" role="dialog" aria-modal="true" aria-labelledby="v3dTitle" hidden>
@@ -832,7 +929,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   var LIST = D.map(function (r) {
     var sp = r[5].split(' · ');
     return {
-      id: r[0], area: r[1], mask: r[2], typeLabel: r[3], title: r[4], priceText: r[5], spec: r[6],
+      id: r[0], area: r[1], mask: r[2], typeLabel: r[3], rawTitle: r[4], title: r[4], priceText: r[5], spec: r[6],
       priceMain: sp[0], priceExtra: sp.length > 1 ? sp.slice(1).join(' · ') : '',
       conds: pairs(r[7]), lat: r[8], lng: r[9], lot: r[10], lotShort: r[11], road: r[12],
       building: r[13], shop: r[14], copyAddr: r[15], lede: r[16], biz: pairs(r[17]), status: r[18], approx: r[19],
@@ -879,24 +976,62 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     l.featKey = norm(feat.join(' ')).replace(/,/g, '');
   });
 
+  /* ----- 알약형 필터 구조화 속성: 실측 평수 · 보증금/월세 조건 쌍 · 실전 조건 ----- */
+  function condValueOf(l, re) {
+    for (var ci = 0; ci < l.conds.length; ci++) if (re.test(l.conds[ci][0])) return l.conds[ci][1];
+    return '';
+  }
+  function condValuesText(l) { return l.conds.map(function (c) { return c[1]; }).join(' '); }
+  var COND_DEFS = [
+    { key: 'toilet', label: '내부 화장실', test: function (l) { var v = condValueOf(l, /^화장실$/); return /내부\s*화장실/.test(v) && !/없음/.test(v); } },
+    { key: 'corner', label: '코너', test: function (l) { return /코너/.test(l.title + ' ' + l.spec + ' ' + condValuesText(l)); } },
+    { key: 'nopremium', label: '무권리/권리금 없음', test: function (l) {
+        if (/무권리|권리금\s*없음/.test(l.priceText)) return true;
+        for (var ci = 0; ci < l.conds.length; ci++) if (/권리금/.test(l.conds[ci][0]) && /없음/.test(l.conds[ci][1])) return true;
+        return false;
+      } },
+    { key: 'demolish', label: '가벽 철거 가능', test: function (l) {
+        for (var ci = 0; ci < l.conds.length; ci++) if (/가벽/.test(l.conds[ci][0]) && /철거\s*가능/.test(l.conds[ci][1])) return true;
+        return /가벽 철거 가능/.test(l.title);
+      } },
+    { key: 'wholesale', label: '통매매 병행', test: function (l) { return /통매매/.test(l.priceText + ' ' + condValuesText(l)); } },
+    { key: 'immediate', label: '즉시입주', test: function (l) { return /즉시\s*입주/.test(l.priceText + ' ' + condValuesText(l)); } }
+  ];
+  var DEAL_OPTIONS = [
+    { v: 'all', label: '전체', test: function () { return true; } },
+    { v: 'lease', label: '상가 월세', test: function (l) { return !!(l.mask & 1); } },
+    { v: 'sale', label: '상가 매매', test: function (l) { return !!(l.mask & 2); } }
+  ];
+  var KIND_OPTIONS = [
+    { v: 'all', label: '전체', test: function () { return true; } },
+    { v: 'floor1', label: '1층 상가', test: function (l) { var v = condValueOf(l, /^층/); return /1층/.test(v) && /상가/.test(v); } },
+    { v: 'corner', label: '코너상가', test: function (l) { return /코너/.test(l.title + ' ' + l.spec + ' ' + condValuesText(l)); } },
+    { v: 'whole', label: '통임대', test: function (l) { return /통임대/.test(l.title + ' ' + l.priceText); } }
+  ];
+  var RANGE_CFG = {
+    deposit: { label: '보증금', unit: '만원', min: 0, max: 3000, step: 100 },
+    rent:    { label: '월세',   unit: '만원', min: 0, max: 300,  step: 10 },
+    area:    { label: '면적',   unit: '평',   min: 0, max: 70,   step: 1 }
+  };
+  LIST.forEach(function (l) {
+    var pm = l.rawTitle.match(/(\d+(?:\.\d+)?)\s*평/);
+    l.pyeong = pm ? parseFloat(pm[1]) : 0;
+    l.deps = []; l.rents = [];
+    var pre = l.priceMain.replace(/,/g, '');
+    var rePrice = /보증금\s*(\d+)\s*만?\s*\/\s*월\s*(\d+)\s*만/g, mm;
+    while ((mm = rePrice.exec(pre))) { l.deps.push(parseInt(mm[1], 10)); l.rents.push(parseInt(mm[2], 10)); }
+  });
+
   /* =========================================================
      2) 상태 · DOM
      ========================================================= */
   var PAGE_SIZE = 6;    /* 2열 × 3행 = 한 페이지 6곳 */
-  var state = { area: -1, type: 0, q: '', page: 1, scope: 'all' };
-  var SCOPES = {
-    all:    { ph: '매물번호 · 평수 · 조건 · 가격 검색', im: 'search',  label: '전체' },
-    no:     { ph: '매물번호 입력 (예: 101)',             im: 'numeric', label: '매물번호' },
-    price:  { ph: '가격 입력 (예: 50, 1000)',            im: 'numeric', label: '가격' },
-    pyeong: { ph: '평수 입력 (예: 10, 15, 20)',          im: 'decimal', label: '평수' },
-    cond:   { ph: '조건 입력 (예: 코너, 화장실, 무권리)', im: 'search',  label: '조건' }
-  };
+  var state = { area: -1, deal: 'all', kind: 'all', dep: [null, null], rent: [null, null], pyeong: [null, null], conds: {}, q: '', page: 1 };
   var grid = document.getElementById('grid');
   var emptyEl = document.getElementById('empty');
   var resLine = document.getElementById('resLine');
   var resetBtn = document.getElementById('resetBtn');
   var qEl = document.getElementById('q');
-  var qScope = document.getElementById('qScope');
   var qClear = document.getElementById('qClear');
   var sheet = document.getElementById('sheet');
   var scrim = document.getElementById('scrim');
@@ -972,36 +1107,253 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   }
 
   /* =========================================================
-     3) 필터 칩
+     3) 알약형 필터 바 · 팝업/바텀시트 (지역·거래·종류·금액·면적·필터)
      ========================================================= */
-  function buildChips() {
-    var total = LIST.length;
-    var ac = [0, 0, 0, 0, 0], tc = { 1: 0, 2: 0, 4: 0, 8: 0 };
-    LIST.forEach(function (l) {
-      ac[l.area]++;
-      CAT_BITS.forEach(function (b) { if (l.mask & b) tc[b]++; });
-    });
-    var h = '<span class="f-label">지역</span><button type="button" class="chip" data-area="-1" aria-pressed="true">전체 <b>' + total + '</b></button>';
-    AREA_NAMES.forEach(function (n, i) {
-      if (ac[i] > 0) h += '<button type="button" class="chip" data-area="' + i + '" aria-pressed="false">' + n + ' <b>' + ac[i] + '</b></button>';
-    });
-    document.getElementById('areaRow').innerHTML = h;
+  var pillBar = document.getElementById('pillBar');
+  var pillPanel = document.getElementById('pillPanel');
+  var pillBody = document.getElementById('pillBody');
+  var pillTitle = document.getElementById('pillPanelTitle');
+  var pillScrim = document.getElementById('pillScrim');
+  var pillClose = document.getElementById('pillClose');
+  var PILL_TITLES = { area: '지역', deal: '거래', kind: '종류', price: '금액', size: '면적', cond: '필터' };
+  var pillOpen = null, pillTrigger = null, pillDraft = null;
+  var rangePainters = {};
 
-    h = '<span class="f-label">유형</span><button type="button" class="chip" data-type="0" aria-pressed="true">전체 <b>' + total + '</b></button>';
-    var catTips = { 1: '상가 임대(월세) 매물', 2: '상가 매매·매매/월세 겸용 매물', 4: '건물 전체 통매매 (상가·주거 겸용 건물 포함)', 8: '상가·주거 겸용 건물 + 숙박·펜션 (건물 통매매와 일부 겹침)' };
-    CAT_BITS.forEach(function (b) {
-      if (tc[b] > 0) h += '<button type="button" class="chip" data-type="' + b + '" aria-pressed="false" title="' + catTips[b] + '">' + CAT_NAMES[b] + ' <b>' + tc[b] + '</b></button>';
+  function optBy(arr, v) { for (var i = 0; i < arr.length; i++) if (arr[i].v === v) return arr[i]; return null; }
+  function inRange(v, lo, hi) { if (lo !== null && v < lo) return false; if (hi !== null && v > hi) return false; return true; }
+  function rangeLabel(r, unit) {
+    if (r[0] === null && r[1] === null) return '전체';
+    if (r[0] !== null && r[1] !== null) return r[0].toLocaleString() + '~' + r[1].toLocaleString() + unit;
+    if (r[0] !== null) return r[0].toLocaleString() + unit + ' 이상';
+    return r[1].toLocaleString() + unit + ' 이하';
+  }
+  function normalizeRange(r, cfg) {
+    var lo = r[0] === null ? null : Math.max(cfg.min, Math.min(cfg.max, r[0]));
+    var hi = r[1] === null ? null : Math.max(cfg.min, Math.min(cfg.max, r[1]));
+    if (lo !== null && hi !== null && lo > hi) { var t = lo; lo = hi; hi = t; }
+    if (lo !== null && lo <= cfg.min) lo = null;
+    if (hi !== null && hi >= cfg.max) hi = null;
+    return [lo, hi];
+  }
+  function activeCondCount() { var n = 0; COND_DEFS.forEach(function (c) { if (state.conds[c.key]) n++; }); return n; }
+  function isPriceActive() { return state.dep[0] !== null || state.dep[1] !== null || state.rent[0] !== null || state.rent[1] !== null; }
+  function isSizeActive() { return state.pyeong[0] !== null || state.pyeong[1] !== null; }
+
+  function updatePills() {
+    if (!pillBar) return;
+    Array.prototype.forEach.call(pillBar.querySelectorAll('.pill'), function (b) {
+      var k = b.getAttribute('data-filter'), lbl = b.querySelector('.plabel'), cnt = b.querySelector('.pcount');
+      var active = false, text = '', aria = '';
+      if (k === 'area') { active = state.area >= 0; text = active ? AREA_NAMES[state.area] : '지역'; aria = active ? '지역 필터: ' + text : '지역 필터'; }
+      else if (k === 'deal') { active = state.deal !== 'all'; text = active ? optBy(DEAL_OPTIONS, state.deal).label : '거래'; aria = active ? '거래 필터: ' + text : '거래 필터'; }
+      else if (k === 'kind') { active = state.kind !== 'all'; text = active ? optBy(KIND_OPTIONS, state.kind).label : '종류'; aria = active ? '종류 필터: ' + text : '종류 필터'; }
+      else if (k === 'price') { active = isPriceActive(); text = '금액'; aria = active ? '금액 필터: 보증금 ' + rangeLabel(state.dep, '만') + ', 월세 ' + rangeLabel(state.rent, '만') : '금액 필터'; }
+      else if (k === 'size') { active = isSizeActive(); text = active ? '면적 ' + rangeLabel(state.pyeong, '평') : '면적'; aria = active ? '면적 필터: ' + text.replace(/^면적\s*/, '') : '면적 필터'; }
+      else if (k === 'cond') { var n = activeCondCount(); active = n > 0; text = '필터'; if (cnt) { cnt.hidden = !n; cnt.textContent = n; } aria = active ? '필터: ' + n + '개 조건' : '필터'; }
+      if (lbl) lbl.textContent = text;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-label', aria);
     });
-    document.getElementById('typeRow').innerHTML = h;
   }
 
-  function updateChips() {
-    Array.prototype.forEach.call(document.querySelectorAll('#areaRow .chip'), function (c) {
-      c.setAttribute('aria-pressed', String(parseInt(c.getAttribute('data-area'), 10) === state.area));
+  function isMobileSheet() { return window.matchMedia('(max-width: 760px)').matches; }
+
+  function positionPillPanel() {
+    if (!pillOpen) return;
+    if (isMobileSheet()) { pillPanel.style.left = ''; pillPanel.style.top = ''; return; }
+    if (!pillTrigger) return;
+    var r = pillTrigger.getBoundingClientRect();
+    var vw = document.documentElement.clientWidth;
+    var w = pillPanel.offsetWidth || 300;
+    var left = Math.max(8, Math.min(r.left, vw - w - 8));
+    pillPanel.style.left = left + 'px';
+    pillPanel.style.top = Math.round(r.bottom + 8) + 'px';
+  }
+
+  function revealPill(kind) {
+    var btn = pillBar.querySelector('.pill[data-filter="' + kind + '"]');
+    if (!btn) return;
+    var br = btn.getBoundingClientRect(), pr = pillBar.getBoundingClientRect();
+    var delta = (br.left - pr.left) - (pillBar.clientWidth - br.width) / 2;
+    try { pillBar.scrollTo({ left: pillBar.scrollLeft + delta, behavior: 'smooth' }); }
+    catch (e) { pillBar.scrollLeft = pillBar.scrollLeft + delta; }
+  }
+
+  function closePillPanel() {
+    if (!pillOpen) return;
+    var k = pillOpen;
+    pillOpen = null; pillDraft = null; rangePainters = {};
+    pillPanel.classList.remove('open');
+    pillScrim.classList.remove('show');
+    pillScrim.hidden = true;
+    Array.prototype.forEach.call(pillBar.querySelectorAll('.pill'), function (b) {
+      if (b.getAttribute('data-filter') === k) b.setAttribute('aria-expanded', 'false');
     });
-    Array.prototype.forEach.call(document.querySelectorAll('#typeRow .chip'), function (c) {
-      c.setAttribute('aria-pressed', String(parseInt(c.getAttribute('data-type'), 10) === state.type));
+    var tr = pillTrigger;
+    pillTrigger = null;
+    if (tr) { try { tr.focus({ preventScroll: true }); } catch (e) {} }
+    revealPill(k);
+  }
+
+  function openPillPanel(kind, btn) {
+    if (pillOpen === kind) { closePillPanel(); return; }
+    if (pillOpen) {
+      pillPanel.classList.remove('open');
+      pillScrim.classList.remove('show');
+      pillScrim.hidden = true;
+      Array.prototype.forEach.call(pillBar.querySelectorAll('.pill'), function (b) { b.setAttribute('aria-expanded', 'false'); });
+    }
+    pillOpen = kind; pillTrigger = btn; pillDraft = null; rangePainters = {};
+    btn.setAttribute('aria-expanded', 'true');
+    pillPanel.setAttribute('data-kind', kind);
+    pillTitle.textContent = PILL_TITLES[kind] || '';
+    var mob = isMobileSheet();
+    pillPanel.setAttribute('aria-modal', mob ? 'true' : 'false');
+    buildPillBody(kind);
+    pillPanel.classList.add('open');
+    if (mob) { pillScrim.hidden = false; pillScrim.classList.add('show'); }
+    else positionPillPanel();
+  }
+
+  function optRow(v, label, count, on) {
+    return '<button type="button" class="pp-opt" data-opt="' + esc(String(v)) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span>' + esc(label) + '</span><span class="pp-opt-r"><b>' + count + '</b><span class="pp-check" aria-hidden="true"></span></span></button>';
+  }
+
+  function buildPillBody(kind) {
+    if (kind === 'area') {
+      var h = optRow(-1, '전체', LIST.length, state.area === -1);
+      AREA_NAMES.forEach(function (n, i) {
+        var c = LIST.filter(function (l) { return l.area === i; }).length;
+        if (c > 0) h += optRow(i, n, c, state.area === i);
+      });
+      pillBody.innerHTML = '<div class="pp-options" role="group" aria-label="지역 선택">' + h + '</div>';
+      return;
+    }
+    if (kind === 'deal' || kind === 'kind') {
+      var src = kind === 'deal' ? DEAL_OPTIONS : KIND_OPTIONS;
+      var cur = kind === 'deal' ? state.deal : state.kind;
+      pillBody.innerHTML = '<div class="pp-options" role="group" aria-label="' + (kind === 'deal' ? '거래' : '종류') + ' 선택">' + src.map(function (o) {
+        return optRow(o.v, o.label, LIST.filter(o.test).length, o.v === cur);
+      }).join('') + '</div>';
+      return;
+    }
+    if (kind === 'price') {
+      pillDraft = { deposit: [state.dep[0], state.dep[1]], rent: [state.rent[0], state.rent[1]] };
+      pillBody.innerHTML = rangeBlockHTML('deposit') + rangeBlockHTML('rent') + '<div class="pp-foot"><button type="button" class="pp-btn" id="ppApply">적용</button></div>';
+      initRangeBlock('deposit'); initRangeBlock('rent');
+      document.getElementById('ppApply').addEventListener('click', function () {
+        state.dep = normalizeRange(pillDraft.deposit, RANGE_CFG.deposit);
+        state.rent = normalizeRange(pillDraft.rent, RANGE_CFG.rent);
+        state.page = 1; render(); closePillPanel();
+      });
+      return;
+    }
+    if (kind === 'size') {
+      pillDraft = { area: [state.pyeong[0], state.pyeong[1]] };
+      pillBody.innerHTML = rangeBlockHTML('area') + '<div class="pp-foot"><button type="button" class="pp-btn" id="ppApply">적용</button></div>';
+      initRangeBlock('area');
+      document.getElementById('ppApply').addEventListener('click', function () {
+        state.pyeong = normalizeRange(pillDraft.area, RANGE_CFG.area);
+        state.page = 1; render(); closePillPanel();
+      });
+      return;
+    }
+    if (kind === 'cond') {
+      pillDraft = { conds: {} };
+      COND_DEFS.forEach(function (c) { pillDraft.conds[c.key] = !!state.conds[c.key]; });
+      var hc = '<div class="pp-chips" role="group" aria-label="실전 조건 선택">';
+      COND_DEFS.forEach(function (c) {
+        hc += '<button type="button" class="pp-chip" data-cond="' + c.key + '" aria-pressed="' + (pillDraft.conds[c.key] ? 'true' : 'false') + '">' + esc(c.label) + ' <b>' + LIST.filter(c.test).length + '</b></button>';
+      });
+      hc += '</div><div class="pp-foot"><button type="button" class="pp-btn ghost" id="ppReset">전체 초기화</button><button type="button" class="pp-btn" id="ppApply">적용</button></div>';
+      pillBody.innerHTML = hc;
+      document.getElementById('ppReset').addEventListener('click', function () {
+        COND_DEFS.forEach(function (c) { pillDraft.conds[c.key] = false; });
+        Array.prototype.forEach.call(pillBody.querySelectorAll('.pp-chip'), function (ch) { ch.setAttribute('aria-pressed', 'false'); });
+      });
+      document.getElementById('ppApply').addEventListener('click', function () {
+        var next = {};
+        COND_DEFS.forEach(function (c) { if (pillDraft.conds[c.key]) next[c.key] = true; });
+        state.conds = next;
+        state.page = 1; render(); closePillPanel();
+      });
+      return;
+    }
+  }
+
+  function rangeBlockHTML(key) {
+    var cfg = RANGE_CFG[key];
+    return '<div class="rb" data-rb="' + key + '">' +
+      '<div class="rb-head"><span class="rb-title">' + esc(cfg.label) + '</span><button type="button" class="rb-all" data-all="' + key + '">전체</button></div>' +
+      '<div class="rb-inputs">' +
+        '<label class="rb-box"><input type="number" inputmode="numeric" class="rb-min" placeholder="최소" aria-label="' + esc(cfg.label) + ' 최소" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step + '"><span class="rb-unit">' + cfg.unit + '</span></label>' +
+        '<span class="rb-tilde" aria-hidden="true">~</span>' +
+        '<label class="rb-box"><input type="number" inputmode="numeric" class="rb-max" placeholder="최대" aria-label="' + esc(cfg.label) + ' 최대" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step + '"><span class="rb-unit">' + cfg.unit + '</span></label>' +
+      '</div>' +
+      '<div class="dual"><div class="dual-track"><div class="dual-fill"></div></div>' +
+        '<input type="range" class="rng-lo" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step + '" value="' + cfg.min + '" aria-label="' + esc(cfg.label) + ' 최소 슬라이더">' +
+        '<input type="range" class="rng-hi" min="' + cfg.min + '" max="' + cfg.max + '" step="' + cfg.step + '" value="' + cfg.max + '" aria-label="' + esc(cfg.label) + ' 최대 슬라이더">' +
+      '</div></div>';
+  }
+
+  function initRangeBlock(key) {
+    var cfg = RANGE_CFG[key];
+    var root = pillBody.querySelector('.rb[data-rb="' + key + '"]');
+    if (!root) return;
+    var inLo = root.querySelector('.rb-min'), inHi = root.querySelector('.rb-max');
+    var rgLo = root.querySelector('.rng-lo'), rgHi = root.querySelector('.rng-hi');
+    var fill = root.querySelector('.dual-fill');
+    function cur() { return pillDraft[key]; }
+    function snap(v) { return Math.max(cfg.min, Math.min(cfg.max, cfg.min + Math.round((v - cfg.min) / cfg.step) * cfg.step)); }
+    function paint(keepInputs) {
+      var lo = cur()[0] === null ? cfg.min : cur()[0];
+      var hi = cur()[1] === null ? cfg.max : cur()[1];
+      rgLo.value = snap(lo); rgHi.value = snap(hi);
+      if (!keepInputs) { inLo.value = cur()[0] === null ? '' : cur()[0]; inHi.value = cur()[1] === null ? '' : cur()[1]; }
+      var plo = (lo - cfg.min) / (cfg.max - cfg.min) * 100;
+      var phi = (hi - cfg.min) / (cfg.max - cfg.min) * 100;
+      fill.style.setProperty('--lo', plo + '%');
+      fill.style.setProperty('--hr', (100 - phi) + '%');
+    }
+    rangePainters[key] = function () { paint(false); };
+    rgLo.addEventListener('input', function () {
+      var hi = cur()[1] === null ? cfg.max : cur()[1];
+      if (parseFloat(rgLo.value) > hi) rgLo.value = hi;
+      var v = parseFloat(rgLo.value);
+      cur()[0] = v <= cfg.min ? null : v;
+      paint(true);
+      inLo.value = cur()[0] === null ? '' : cur()[0];
     });
+    rgHi.addEventListener('input', function () {
+      var lo = cur()[0] === null ? cfg.min : cur()[0];
+      if (parseFloat(rgHi.value) < lo) rgHi.value = lo;
+      var v = parseFloat(rgHi.value);
+      cur()[1] = v >= cfg.max ? null : v;
+      paint(true);
+      inHi.value = cur()[1] === null ? '' : cur()[1];
+    });
+    function onNum(which) {
+      var el = which === 'lo' ? inLo : inHi;
+      var raw = el.value;
+      if (raw === '') {
+        if (which === 'lo') cur()[0] = null; else cur()[1] = null;
+      } else {
+        var n = parseFloat(raw);
+        if (!isFinite(n)) return;
+        n = Math.max(cfg.min, Math.min(cfg.max, n));
+        var other = which === 'lo' ? (cur()[1] === null ? cfg.max : cur()[1]) : (cur()[0] === null ? cfg.min : cur()[0]);
+        if (which === 'lo' && n > other) n = other;
+        if (which === 'hi' && n < other) n = other;
+        if (which === 'lo') cur()[0] = n <= cfg.min ? null : n;
+        else cur()[1] = n >= cfg.max ? null : n;
+      }
+      paint(true);
+    }
+    inLo.addEventListener('input', function () { onNum('lo'); });
+    inHi.addEventListener('input', function () { onNum('hi'); });
+    inLo.addEventListener('change', function () { inLo.value = cur()[0] === null ? '' : cur()[0]; inHi.value = cur()[1] === null ? '' : cur()[1]; paint(true); });
+    inHi.addEventListener('change', function () { inHi.value = cur()[1] === null ? '' : cur()[1]; inLo.value = cur()[0] === null ? '' : cur()[0]; paint(true); });
+    paint(false);
   }
 
   /* =========================================================
@@ -1041,13 +1393,30 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     return false;
   }
   function filtered() {
-    var whole = state.scope === 'no' || state.scope === 'price' || state.scope === 'pyeong';
-    var terms = state.q ? (whole ? [norm(state.q)] : norm(state.q).split(' ').filter(Boolean)) : [];
+    var terms = state.q ? norm(state.q).split(' ').filter(Boolean) : [];
+    var dealOpt = state.deal !== 'all' ? optBy(DEAL_OPTIONS, state.deal) : null;
+    var kindOpt = state.kind !== 'all' ? optBy(KIND_OPTIONS, state.kind) : null;
+    var activeConds = COND_DEFS.filter(function (c) { return !!state.conds[c.key]; });
     return LIST.filter(function (l) {
       if (state.area >= 0 && l.area !== state.area) return false;
-      if (state.type && !(l.mask & state.type)) return false;
+      if (dealOpt && !dealOpt.test(l)) return false;
+      if (kindOpt && !kindOpt.test(l)) return false;
+      if (state.dep[0] !== null || state.dep[1] !== null) {
+        var dOk = false;
+        for (var di = 0; di < l.deps.length; di++) if (inRange(l.deps[di], state.dep[0], state.dep[1])) { dOk = true; break; }
+        if (!dOk) return false;
+      }
+      if (state.rent[0] !== null || state.rent[1] !== null) {
+        var rOk = false;
+        for (var ri = 0; ri < l.rents.length; ri++) if (inRange(l.rents[ri], state.rent[0], state.rent[1])) { rOk = true; break; }
+        if (!rOk) return false;
+      }
+      if (state.pyeong[0] !== null || state.pyeong[1] !== null) {
+        if (!inRange(l.pyeong, state.pyeong[0], state.pyeong[1])) return false;
+      }
+      for (var ci = 0; ci < activeConds.length; ci++) if (!activeConds[ci].test(l)) return false;
       for (var i = 0; i < terms.length; i++) {
-        if (!matchQuery(l, terms[i], state.scope)) return false;
+        if (!matchQuery(l, terms[i], 'all')) return false;
       }
       return true;
     });
@@ -1103,13 +1472,20 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 
     var txt = '매물 <b>' + list.length + '</b>건 · 복대동 1층 상가 실측 11곳';
     if (state.area >= 0) txt += ' · ' + AREA_NAMES[state.area];
-    if (state.type) txt += ' · ' + CAT_NAMES[state.type];
-    if (state.q.trim()) txt += " · ‘" + esc(state.q.trim()) + "’ " + (state.scope !== 'all' ? SCOPES[state.scope].label + ' 검색' : '검색');
+    if (state.deal !== 'all') txt += ' · ' + optBy(DEAL_OPTIONS, state.deal).label;
+    if (state.kind !== 'all') txt += ' · ' + optBy(KIND_OPTIONS, state.kind).label;
+    if (state.dep[0] !== null || state.dep[1] !== null) txt += ' · 보증금 ' + rangeLabel(state.dep, '만');
+    if (state.rent[0] !== null || state.rent[1] !== null) txt += ' · 월세 ' + rangeLabel(state.rent, '만');
+    if (state.pyeong[0] !== null || state.pyeong[1] !== null) txt += ' · 면적 ' + rangeLabel(state.pyeong, '평');
+    var condLabels = [];
+    COND_DEFS.forEach(function (c) { if (state.conds[c.key]) condLabels.push(c.label); });
+    if (condLabels.length) txt += ' · ' + esc(condLabels.join(', '));
+    if (state.q.trim()) txt += " · ‘" + esc(state.q.trim()) + "’ 검색";
     resLine.innerHTML = txt;
 
-    var dirty = state.area >= 0 || state.type !== 0 || state.q.trim() !== '';
+    var dirty = state.area >= 0 || state.deal !== 'all' || state.kind !== 'all' || isPriceActive() || isSizeActive() || activeCondCount() > 0 || state.q.trim() !== '';
     resetBtn.hidden = !dirty;
-    updateChips();
+    updatePills();
   }
 
   /* =========================================================
@@ -1446,34 +1822,46 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   /* =========================================================
      7) 이벤트 연결
      ========================================================= */
-  document.getElementById('areaRow').addEventListener('click', function (e) {
-    var c = e.target.closest('.chip');
-    if (!c) return;
-    state.area = parseInt(c.getAttribute('data-area'), 10);
-    state.page = 1;
-    render();
-    window.scrollTo(0, 0);
+  /* 알약형 필터 바 — 클릭 시 팝업(데스크톱) / 바텀시트(모바일) 열기 */
+  pillBar.addEventListener('click', function (e) {
+    var b = e.target.closest('.pill');
+    if (!b) return;
+    openPillPanel(b.getAttribute('data-filter'), b);
   });
-  document.getElementById('typeRow').addEventListener('click', function (e) {
-    var c = e.target.closest('.chip');
-    if (!c) return;
-    state.type = parseInt(c.getAttribute('data-type'), 10);
-    state.page = 1;
-    render();
-    window.scrollTo(0, 0);
+  pillScrim.addEventListener('click', closePillPanel);
+  pillClose.addEventListener('click', closePillPanel);
+  pillBody.addEventListener('click', function (e) {
+    var opt = e.target.closest('.pp-opt');
+    if (opt) {
+      var v = opt.getAttribute('data-opt');
+      if (pillOpen === 'area') state.area = parseInt(v, 10);
+      else if (pillOpen === 'deal') state.deal = v;
+      else if (pillOpen === 'kind') state.kind = v;
+      state.page = 1; render(); closePillPanel(); return;
+    }
+    var chip = e.target.closest('.pp-chip');
+    if (chip && pillDraft && pillDraft.conds) {
+      var ck = chip.getAttribute('data-cond');
+      pillDraft.conds[ck] = !pillDraft.conds[ck];
+      chip.setAttribute('aria-pressed', String(!!pillDraft.conds[ck]));
+      return;
+    }
+    var allBtn = e.target.closest('.rb-all');
+    if (allBtn) {
+      var rk = allBtn.getAttribute('data-all');
+      if (pillDraft && pillDraft[rk]) { pillDraft[rk] = [null, null]; if (rangePainters[rk]) rangePainters[rk](); }
+    }
   });
-
-  function applyScope() {
-    var sc = qScope.value;
-    state.scope = SCOPES[sc] ? sc : 'all';
-    var cfg = SCOPES[state.scope];
-    qEl.placeholder = cfg.ph;
-    qEl.setAttribute('inputmode', cfg.im);
-    qEl.setAttribute('title', cfg.ph);
-    state.page = 1;
-    render();
-  }
-  qScope.addEventListener('change', applyScope);
+  document.addEventListener('click', function (e) {
+    if (!pillOpen) return;
+    if (pillPanel.contains(e.target) || pillBar.contains(e.target)) return;
+    closePillPanel();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pillOpen) { e.stopPropagation(); closePillPanel(); }
+  }, true);
+  window.addEventListener('resize', function () { if (pillOpen) positionPillPanel(); });
+  window.addEventListener('scroll', function () { if (pillOpen && !isMobileSheet()) positionPillPanel(); }, { passive: true });
   qEl.addEventListener('input', function () {
     state.q = qEl.value;
     state.page = 1;
@@ -1483,13 +1871,14 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   });
   /* 정확히 일치하는 매물번호(100~110 / 매물번호 101) 입력 후 Enter → 해당 매물 상세 시트 바로 열기 */
   function openNumberQuery() {
-    if (state.scope !== 'all' && state.scope !== 'no') return false;
     var n = numFromTerm(norm(qEl.value).replace(/^#/, ''));
     if (n === null || !BY_NO[n]) return false;
     var l = BY_NO[n];
     clearTimeout(searchTimer);
-    state.area = -1; state.type = 0; state.page = 1; state.q = qEl.value.trim();
+    state.area = -1; state.deal = 'all'; state.kind = 'all'; state.dep = [null, null]; state.rent = [null, null]; state.pyeong = [null, null]; state.conds = {};
+    state.page = 1; state.q = qEl.value.trim();
     qClear.hidden = !qEl.value;
+    if (pillOpen) closePillPanel();
     render();
     if (sheet.hidden || curIdx < 0 || !curList[curIdx] || curList[curIdx].id !== l.id) openById(l.id);
     return true;
@@ -1513,10 +1902,11 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     window.scrollTo(0, 0);
   });
   function resetAll() {
-    state.area = -1; state.type = 0; state.q = ''; state.page = 1; state.scope = 'all';
-    if (qScope) qScope.value = 'all';
+    state.area = -1; state.deal = 'all'; state.kind = 'all';
+    state.dep = [null, null]; state.rent = [null, null]; state.pyeong = [null, null]; state.conds = {};
+    state.q = ''; state.page = 1;
     qEl.value = ''; qClear.hidden = true;
-    if (typeof applyScope === 'function') { var c = SCOPES.all; qEl.placeholder = c.ph; qEl.setAttribute('inputmode', c.im); qEl.setAttribute('title', c.ph); }
+    if (pillOpen) closePillPanel();
     render();
   }
   resetBtn.addEventListener('click', function () { resetAll(); window.scrollTo(0, 0); });
@@ -1555,7 +1945,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   /* =========================================================
      8) 시작
      ========================================================= */
-  buildChips();
+  updatePills();
   render();
 
   /* 3D 뷰어 모달용 읽기 핸들 */
