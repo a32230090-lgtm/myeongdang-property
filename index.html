@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0B4A3B">
+<meta name="theme-color" content="#0F3A2B">
+<meta name="apple-mobile-web-app-title" content="명당부동산">
 <meta name="robots" content="index, follow">
 <meta name="description" content="명당공인중개사사무소가 청주 복대동 1층 상가 11곳을 2026년 12월 27~28일 현장에서 레이저 실측으로 정리한 상가 임대 포털입니다. 실측 치수·면적·조건과 3D 공간 뷰어, 상담 연락처를 확인하세요.">
 <meta name="keywords" content="청주 복대동 상가, 복대동 1층 상가, 복대동 상가 임대, 청주 상가 임대, 청주 상가, 명당 부동산, 명당공인중개사사무소, 3D 상가 뷰어, 복대동 상가 월세">
@@ -21,7 +22,8 @@
 <meta name="twitter:description" content="복대동 1층 상가 11곳 현장 레이저 실측 · 3D 공간 뷰어 · 명당공인중개사사무소">
 <meta name="twitter:image" content="https://a32230090-lgtm.github.io/myeongdang-property/assets/og-cover.jpg">
 <link rel="icon" href="assets/favicon-myeongdang.png" type="image/png" sizes="64x64">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>명당 부동산 · 청주 복대동 1층 상가 실측 11곳 | 명당공인중개사사무소</title>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"명당공인중개사사무소","alternateName":"명당 부동산","identifier":"제43113-2023-00036호","founder":{"@type":"Person","name":"김광수"},"telephone":"+82-43-266-6249","address":{"@type":"PostalAddress","streetAddress":"사직대로41번길 36, 늘사랑빌 101호","addressLocality":"청주시 흥덕구","addressRegion":"충청북도","addressCountry":"KR"},"url":"https://a32230090-lgtm.github.io/myeongdang-property/","image":"https://a32230090-lgtm.github.io/myeongdang-property/assets/og-cover.jpg","sameAs":["https://blog.naver.com/myungdangestate","https://www.youtube.com/@%EC%B2%AD%EC%A3%BC%EB%AA%85%EB%8B%B9%EB%B6%80%EB%8F%99%EC%82%B0","https://www.instagram.com/myungdang_pro/"]}
@@ -81,10 +83,17 @@ h1 span{font-weight:600;color:#F3D998;font-size:14.5px;margin-left:2px}
 .brand-sub{margin:2px 0 0;font-size:11.5px;color:#BFD9CE}
 .secret-badge{margin:0;display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:rgba(217,164,65,.16);border:1px solid rgba(237,196,113,.6);color:#FFE1A1;font-size:12px;font-weight:700;white-space:nowrap}
 .search-wrap{margin-top:11px;position:relative;display:flex;align-items:center}
-#q{width:100%;height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:#fff;color:#10201A;padding:0 46px 0 42px;font-size:16px;font-weight:600;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+#q{width:100%;height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.28);background:#fff;color:#10201A;padding:0 44px 0 99px;font-size:16px;font-weight:600;outline:none;box-shadow:0 6px 18px rgba(0,0,0,.18);text-overflow:ellipsis}
 #q::placeholder{color:#7C8D86;font-weight:500;font-size:13.5px}
 #q:focus{border-color:var(--gold-bright);box-shadow:0 0 0 3px rgba(217,164,65,.35)}
 .s-ic{position:absolute;left:13px;width:20px;height:20px;color:#0D5A47;pointer-events:none}
+/* 검색 기준 선택 드롭다운 (검색바 안쪽 왼쪽 · 오른쪽 얇은 세로 구분선) */
+.scope-wrap{position:absolute;left:7px;top:50%;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none;z-index:2}
+.scope-sel{pointer-events:auto;-webkit-appearance:none;appearance:none;width:84px;height:34px;margin:0;padding:0 19px 0 7px;border:0;border-radius:9px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%230D5A47' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6px center;background-size:11px 11px;color:#0D5A47;font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;line-height:34px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.scope-sel:focus-visible{box-shadow:0 0 0 2px rgba(217,164,65,.65);background-color:#F1F5F2}
+.scope-div{display:block;width:1px;height:22px;background:rgba(13,90,71,.22);margin-left:1px;flex:none}
+@media (max-width:560px){#q::placeholder{font-size:12px}}
+@media (max-width:380px){#q{padding-left:85px;padding-right:40px}.scope-wrap{left:4px}.scope-sel{width:76px;padding:0 16px 0 4px;font-size:12.5px;background-position:right 3px center}#q::placeholder{font-size:11.5px}}
 .q-clear{position:absolute;right:6px;width:36px;height:36px;border-radius:50%;border:0;background:#EDF3EF;color:#40554D;font-size:15px;font-weight:700}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 
@@ -608,8 +617,17 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       </div>
     </div>
     <div class="search-wrap" role="search">
-      <svg class="s-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="코드 · 평수 · 조건 · 가격 검색" title="예: bokdae-74 · 10.46평 · 3.737×9.252m" aria-label="매물 검색 (예: bokdae-01, 60평, 통임대)">
+      <span class="scope-wrap">
+        <select id="qScope" class="scope-sel" aria-label="검색 기준">
+          <option value="all" selected>전체</option>
+          <option value="no">매물번호</option>
+          <option value="price">가격</option>
+          <option value="pyeong">평수</option>
+          <option value="cond">조건</option>
+        </select>
+        <span class="scope-div" aria-hidden="true"></span>
+      </span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="매물번호 · 평수 · 조건 · 가격 검색" title="예: 매물번호 101 · 10.46평 · 3.737×9.252m" aria-label="매물 검색 (예: 매물번호 100, 60평, 통임대)">
       <button type="button" id="qClear" class="q-clear" aria-label="검색어 지우기" hidden>✕</button>
     </div>
     <div class="h-quick">
@@ -642,10 +660,10 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   <nav class="pager" id="pager" aria-label="목록 페이지"></nav>
   <div class="empty" id="empty" hidden>
     <strong>조건에 맞는 매물이 없습니다</strong>
-    검색어나 필터를 바꿔 보세요. (예: 10.46평 · bokdae-74)
+    검색어나 필터를 바꿔 보세요. (예: 10.46평 · 매물번호 110)
     <br><button type="button" id="emptyReset">전체 11곳 보기</button>
   </div>
-  <noscript><div class="box" style="margin-top:12px"><h3>복대동 1층 상가 실측 11곳 목록</h3><p class="copy-note">아래 11곳은 2026-12-27~28 현장 레이저 실측 매물입니다. 상세 정보·3D 뷰어는 브라우저의 JavaScript를 켜면 볼 수 있습니다.</p><ul class="noscript-list"><li><b>bokdae-01 · 복대동 1층 60평 (bokdae-01) · 통임대</b>보증금 2,000 / 월 200만 원 · 통매매가 13억 5천만 원 병행<br>실측 방 5개(4.2×2.9m×3 · 3.9×2.3m×2) · 홀 9.17m · 베란다 7.12m · 60평(약 198.3㎡)<br>복대동</li><li><b>bokdae-03 · 복대동 1층 23.42평 (bokdae-03) · 내부 화장실</b>보증금 1,000 / 월 75만 원<br>실측 8.9×8.7m(77.43㎡) · 미용실 부스 3.8×3.7m(14.06㎡) · 내부 화장실·팬트리·수도 통로<br>복대동</li><li><b>bokdae-62 · 복대동 1층 10.07평 (bokdae-62) · 가벽 철거 가능</b>보증금 1,500 / 월 80만 원<br>실측 9.0×3.7m(33.30㎡) · 메인 홀 5.9×3.7m(21.83㎡) · 가벽 뒤 3.1×3.7m(11.47㎡)<br>복대동</li><li><b>bokdae-107 · 복대동 1층 11.38평 (bokdae-107) · 안쪽 방</b>보증금 1,000 / 월 70만 원<br>실측 홀 4.867×7.2m(35.04㎡) · 화장실 0.72×3.6m(2.59㎡) · 안쪽 방 1개(사진 비율 추정)<br>복대동</li><li><b>bokdae-134 · 복대동 1층 14.67평 (bokdae-134) · 대로변 코너</b>보증금 2,000 / 월 80만 원<br>실측 정면 6.9m × 측면 7.028m = 48.49㎡(14.67평) · 대로변 코너 · 폴딩도어+측면 통창<br>복대동</li><li><b>bokdae-105 · 복대동 1층 10.84평 (bokdae-105) · 기존 주점 시설</b>보증금 1,000 / 월 50만 원 · 관리비 월 3만 원(공용관리비) + 사용량에 따른 관리비 · 권리금 약 200만 원 · 부가세 없음<br>실측 9.63×3.72m(35.82㎡·10.84평) · 뒷공간 0.52m · 별도 창고 · 표기 15~18평 · 기존 주점 시설 · 공실 아님 · 화장실 별도(외부)<br>복대동</li><li><b>bokdae-31 · 복대동 1층 11.03평 (bokdae-31) · 남향</b>보증금 500 / 월 50만 원 (또는 보증금 1,000 / 월 40만 원) · 권리금 없음<br>실측 10.053×3.627m(36.46㎡·11.03평) · 표기 16평 · 모든 업종 가능 · 남향 · 화장실 별도(외부) · 외국인 불가<br>복대동</li><li><b>bokdae-142 · 복대동 1층 17.80평 (bokdae-142) · 코너상가</b>보증금 1,000 / 월 70만 원 · 관리비 없음(사용량에 따라 부과) · 부가세 없음<br>실측 7.591×8.352m(사다리꼴 약 58.83㎡·17.80평) · 대각 10.2/8.2m · 최대 직사각형 63.40㎡ · 표기 23평 · 코너상가 · 화장실 별도(외부) · 맞은편 소형공원<br>복대동</li><li><b>bokdae-113 · 복대동 1층 27.20평 (bokdae-113) · 내부 화장실</b>보증금 3,000 / 월 80만 원 · 권리금 없음<br>실측 8.233×10.92m = 89.90㎡(27.20평) · 안쪽 2분할(작은공간 1: 3.962m + 작은공간 2: 4.261m) · 표기 30평(약 99.2㎡)·통화 약 40평 언급 · 내부 화장실 · 전면 통창·환기팬 6구 · 맞은편 어린이보호구역(학교 앞)<br>복대동</li><li><b>bokdae-12 · 복대동 1층 18.77평 (bokdae-12) · 철거 공실</b>보증금 500 / 월 50만 원 · 권리금 없음 · 부가세 별도<br>실측 메인 홀 11.473×4.333m = 49.71㎡(15.04평) + 뒷편 창고 6.597×1.872m = 12.35㎡(3.74평) = 합계 62.06㎡(18.77평) · 표기 10평(약 33.1㎡) · 원문 올리모델링 vs 현장 철거 공실 · 화장실 별도(외부)<br>복대동</li><li><b>bokdae-74 · 복대동 1층 10.46평 (bokdae-74) · 전면 통유리</b>보증금 1,000 / 월 70만 원 · 관리비 월 1만 원(공용관리비) + 사용량에 따른 관리비 · 무권리 · 즉시입주<br>실측 측면 3.737×정문 9.252m(34.57㎡·10.46평) · 뒷공간 0.52m(1.94㎡) · 표기 11.98평(39.6㎡) · 천장형 에어컨(4way) · 전면 통유리+우측 유리 출입문 · 서향 · 화장실 별도(외부) · 준2001<br>복대동</li></ul></div></noscript>
+  <noscript><div class="box" style="margin-top:12px"><h3>복대동 1층 상가 실측 11곳 목록</h3><p class="copy-note">아래 11곳은 2026-12-27~28 현장 레이저 실측 매물입니다. 상세 정보·3D 뷰어는 브라우저의 JavaScript를 켜면 볼 수 있습니다.</p><ul class="noscript-list"><li><b>매물번호 100 · 복대동 1층 60평 · 통임대</b>보증금 2,000 / 월 200만 원 · 통매매가 13억 5천만 원 병행<br>실측 방 5개(4.2×2.9m×3 · 3.9×2.3m×2) · 홀 9.17m · 베란다 7.12m · 60평(약 198.3㎡)<br>복대동</li><li><b>매물번호 101 · 복대동 1층 23.42평 · 내부 화장실</b>보증금 1,000 / 월 75만 원<br>실측 8.9×8.7m(77.43㎡) · 미용실 부스 3.8×3.7m(14.06㎡) · 내부 화장실·팬트리·수도 통로<br>복대동</li><li><b>매물번호 102 · 복대동 1층 10.07평 · 가벽 철거 가능</b>보증금 1,500 / 월 80만 원<br>실측 9.0×3.7m(33.30㎡) · 메인 홀 5.9×3.7m(21.83㎡) · 가벽 뒤 3.1×3.7m(11.47㎡)<br>복대동</li><li><b>매물번호 103 · 복대동 1층 11.38평 · 안쪽 방</b>보증금 1,000 / 월 70만 원<br>실측 홀 4.867×7.2m(35.04㎡) · 화장실 0.72×3.6m(2.59㎡) · 안쪽 방 1개(사진 비율 추정)<br>복대동</li><li><b>매물번호 104 · 복대동 1층 14.67평 · 대로변 코너</b>보증금 2,000 / 월 80만 원<br>실측 정면 6.9m × 측면 7.028m = 48.49㎡(14.67평) · 대로변 코너 · 폴딩도어+측면 통창<br>복대동</li><li><b>매물번호 105 · 복대동 1층 10.84평 · 기존 주점 시설</b>보증금 1,000 / 월 50만 원 · 관리비 월 3만 원(공용관리비) + 사용량에 따른 관리비 · 권리금 약 200만 원 · 부가세 없음<br>실측 9.63×3.72m(35.82㎡·10.84평) · 뒷공간 0.52m · 별도 창고 · 표기 15~18평 · 기존 주점 시설 · 공실 아님 · 화장실 별도(외부)<br>복대동</li><li><b>매물번호 106 · 복대동 1층 11.03평 · 남향</b>보증금 500 / 월 50만 원 (또는 보증금 1,000 / 월 40만 원) · 권리금 없음<br>실측 10.053×3.627m(36.46㎡·11.03평) · 표기 16평 · 모든 업종 가능 · 남향 · 화장실 별도(외부) · 외국인 불가<br>복대동</li><li><b>매물번호 107 · 복대동 1층 17.80평 · 코너상가</b>보증금 1,000 / 월 70만 원 · 관리비 없음(사용량에 따라 부과) · 부가세 없음<br>실측 7.591×8.352m(사다리꼴 약 58.83㎡·17.80평) · 대각 10.2/8.2m · 최대 직사각형 63.40㎡ · 표기 23평 · 코너상가 · 화장실 별도(외부) · 맞은편 소형공원<br>복대동</li><li><b>매물번호 108 · 복대동 1층 27.20평 · 내부 화장실</b>보증금 3,000 / 월 80만 원 · 권리금 없음<br>실측 8.233×10.92m = 89.90㎡(27.20평) · 안쪽 2분할(작은공간 1: 3.962m + 작은공간 2: 4.261m) · 표기 30평(약 99.2㎡)·통화 약 40평 언급 · 내부 화장실 · 전면 통창·환기팬 6구 · 맞은편 어린이보호구역(학교 앞)<br>복대동</li><li><b>매물번호 109 · 복대동 1층 18.77평 · 철거 공실</b>보증금 500 / 월 50만 원 · 권리금 없음 · 부가세 별도<br>실측 메인 홀 11.473×4.333m = 49.71㎡(15.04평) + 뒷편 창고 6.597×1.872m = 12.35㎡(3.74평) = 합계 62.06㎡(18.77평) · 표기 10평(약 33.1㎡) · 원문 올리모델링 vs 현장 철거 공실 · 화장실 별도(외부)<br>복대동</li><li><b>매물번호 110 · 복대동 1층 10.46평 · 전면 통유리</b>보증금 1,000 / 월 70만 원 · 관리비 월 1만 원(공용관리비) + 사용량에 따른 관리비 · 무권리 · 즉시입주<br>실측 측면 3.737×정문 9.252m(34.57㎡·10.46평) · 뒷공간 0.52m(1.94㎡) · 표기 11.98평(39.6㎡) · 천장형 에어컨(4way) · 전면 통유리+우측 유리 출입문 · 서향 · 화장실 별도(외부) · 준2001<br>복대동</li></ul></div></noscript>
   <section class="cta-band" id="contact" aria-label="상담 문의">
     <div class="cta-copy">
       <p class="cta-kicker">상담 · 현장 답사 문의</p>
@@ -750,7 +768,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
         <p class="zc-desc" id="zoneDesc"></p>
       </div>
       <div class="v3d-info" id="v3dInfo"></div>
-      <p class="v3d-note">※ 2026-12-28 민석님 현장 실측 11곳(추정 0곳)으로 만든 <b>현장 3D</b>입니다. bokdae-105는 실측 9.63×3.72m = 35.82㎡(10.84평) + 뒷공간 0.52m · 기존 주점 시설, bokdae-12는 메인 홀 11.473×4.333m = 49.71㎡(15.04평) + 뒷편 창고 6.597×1.872m = 12.35㎡(3.74평) = 62.06㎡(18.77평) · 철거 공실, bokdae-74는 측면 3.737m × 정문 9.252m = 34.57㎡(10.46평) + 뒷공간 0.52m(싱크대·뒷문) · 천장형 에어컨 · 전면 통유리+우측 유리 출입문(화장실 별도·외부) 모델이며, bokdae-142는 대각 실측(10.2m / 8.2m)으로 우측 뒤가 꺾인 사다리꼴, bokdae-113은 메인 8.233×10.92m + 안쪽 2분할(3.962m+4.261m) · 내부 화장실 · 맞은편 어린이보호구역 모델로 만들었습니다. 천장 높이·설비·배관 위치 등 사진 비율 추정 구간은 각 장면 안내에 표시됩니다. 실제 내부 구조·설비·조건은 현장 및 상담 시 확인해 주세요.</p>
+      <p class="v3d-note">※ 2026-12-28 민석님 현장 실측 11곳(추정 0곳)으로 만든 <b>현장 3D</b>입니다. 매물번호 105는 실측 9.63×3.72m = 35.82㎡(10.84평) + 뒷공간 0.52m · 기존 주점 시설, 매물번호 109는 메인 홀 11.473×4.333m = 49.71㎡(15.04평) + 뒷편 창고 6.597×1.872m = 12.35㎡(3.74평) = 62.06㎡(18.77평) · 철거 공실, 매물번호 110은 측면 3.737m × 정문 9.252m = 34.57㎡(10.46평) + 뒷공간 0.52m(싱크대·뒷문) · 천장형 에어컨 · 전면 통유리+우측 유리 출입문(화장실 별도·외부) 모델이며, 매물번호 107는 대각 실측(10.2m / 8.2m)으로 우측 뒤가 꺾인 사다리꼴, 매물번호 108은 메인 8.233×10.92m + 안쪽 2분할(3.962m+4.261m) · 내부 화장실 · 맞은편 어린이보호구역 모델로 만들었습니다. 천장 높이·설비·배관 위치 등 사진 비율 추정 구간은 각 장면 안내에 표시됩니다. 실제 내부 구조·설비·조건은 현장 및 상담 시 확인해 주세요.</p>
     </div>
   </div>
 </div>
@@ -809,7 +827,14 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       cat: primaryCat(r[2])
     };
   });
+  /* 매물번호 100번대 — 목록 표시 순서대로 100부터 부여 (내부 ID·파일 경로·기존 직통 링크는 bokdae-XX 그대로 유지) */
+  LIST.forEach(function (l, i) {
+    l.no = 100 + i;
+    l.noLabel = '매물번호 ' + l.no;
+    l.title = l.title.replace(/\s*\(bokdae-\d+\)/g, '');
+  });
   var BY_ID = {};
+  var BY_NO = {};
   /* 현장 실측 매물(bokdae-105 · bokdae-12 · bokdae-74) 카드·상세 추가 배지 */
   var EXTRA_TAGS = {
     'bokdae-105': [['실측 9.63×3.72m · 35.82㎡(10.84평)', 'gold'], ['뒷공간 0.52m · 창고 별도', 'gold'], ['권리금 약 200만 원', 'gold'], ['요식업·배달 불가', 'hot'], ['기존 주점 시설 · 외부 화장실', 'green']],
@@ -821,23 +846,45 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   };
   LIST.forEach(function (l) {
     BY_ID[l.id] = l;
-    var parts = [l.id, l.title, l.typeLabel, l.priceText, l.spec, l.lot, l.road, l.building, l.shop,
+    BY_NO[l.no] = l;
+    var parts = [l.id, l.noLabel, l.title, l.typeLabel, l.priceText, l.spec, l.lot, l.road, l.building, l.shop,
       l.status, l.lede, AREA_NAMES[l.area], catsOf(l.mask).map(function (b) { return CAT_NAMES[b]; }).join(' ')];
     l.conds.forEach(function (c) { parts.push(c[0] + ' ' + c[1]); });
     l.biz.forEach(function (b) { parts.push(b[0] + ' ' + b[1]); });
     l.key = norm(parts.join(' '));
+    l.keyPlain = l.key.replace(/,/g, '');
+    /* 검색 기준별 색인 — 가격(보증금·월세·매매가) / 평수(실측·표기) / 조건(특징·태그·옵션) */
+    l.priceKey = norm(l.priceText).replace(/,/g, '');
+    l.priceNums = (l.priceText.replace(/,/g, '').match(/\d+/g) || []).map(function (n) { return parseInt(n, 10); });
+    var areaTxt = l.title + ' ' + l.spec + ' ' + l.conds.map(function (c) { return c[0] + ' ' + c[1]; }).join(' ');
+    var pm = areaTxt.match(/(\d+(?:\.\d+)?)\s*평/g) || [];
+    l.pyeongNums = pm.map(function (s) { return parseFloat(s); }).filter(function (n) { return isFinite(n); });
+    l.pyeongKey = norm(areaTxt);
+    var feat = [l.spec, l.priceText, l.status, l.lede, l.shop, l.building].concat(
+      l.conds.map(function (c) { return c[0] + ' ' + c[1]; }),
+      l.biz.map(function (b) { return b[0] + ' ' + b[1]; }),
+      (EXTRA_TAGS[l.id] || []).map(function (t) { return t[0]; }));
+    l.featKey = norm(feat.join(' ')).replace(/,/g, '');
   });
 
   /* =========================================================
      2) 상태 · DOM
      ========================================================= */
   var PAGE_SIZE = 6;    /* 2열 × 3행 = 한 페이지 6곳 */
-  var state = { area: -1, type: 0, q: '', page: 1 };
+  var state = { area: -1, type: 0, q: '', page: 1, scope: 'all' };
+  var SCOPES = {
+    all:    { ph: '매물번호 · 평수 · 조건 · 가격 검색', im: 'search',  label: '전체' },
+    no:     { ph: '매물번호 입력 (예: 101)',             im: 'numeric', label: '매물번호' },
+    price:  { ph: '가격 입력 (예: 50, 1000)',            im: 'numeric', label: '가격' },
+    pyeong: { ph: '평수 입력 (예: 10, 15, 20)',          im: 'decimal', label: '평수' },
+    cond:   { ph: '조건 입력 (예: 코너, 화장실, 무권리)', im: 'search',  label: '조건' }
+  };
   var grid = document.getElementById('grid');
   var emptyEl = document.getElementById('empty');
   var resLine = document.getElementById('resLine');
   var resetBtn = document.getElementById('resetBtn');
   var qEl = document.getElementById('q');
+  var qScope = document.getElementById('qScope');
   var qClear = document.getElementById('qClear');
   var sheet = document.getElementById('sheet');
   var scrim = document.getElementById('scrim');
@@ -884,9 +931,24 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   }
   function smsBodyFor(l) {
     var lb = sourceLabel(CHANNEL);
-    var body = '안녕하세요! ' + (l ? l.title : '복대동 1층 상가') + ' 문의드립니다.';
+    var body = '안녕하세요! ' + (l ? l.noLabel + ' · ' + l.title : '복대동 1층 상가') + ' 문의드립니다.';
     if (lb) body += ' (문의경로: ' + lb + ')';
     return body;
+  }
+
+  /* 정확히 일치하는 매물번호(100~110) 또는 '매물번호 101' 입력 → 번호 매칭 (그 외 숫자는 일반 검색) */
+  function numFromTerm(term) {
+    var m = String(term == null ? '' : term).match(/^(?:매물번호\s*)?(\d{1,3})$/);
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    return (n >= 100 && n <= 110 && BY_NO[n]) ? n : null;
+  }
+  function resolveListingId(raw) {
+    var s = String(raw == null ? '' : raw).trim().toLowerCase().replace(/^#/, '');
+    if (!s) return null;
+    if (BY_ID[s]) return s;
+    var n = numFromTerm(s);
+    return (n !== null && BY_NO[n]) ? BY_NO[n].id : null;
   }
   function smsHrefFor(l) { return 'sms:010-6727-6249?body=' + encodeURIComponent(smsBodyFor(l)); }
 
@@ -933,13 +995,47 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   /* =========================================================
      4) 목록 렌더
      ========================================================= */
+  function matchQuery(l, term, scope) {
+    if (scope === 'no') {
+      var d = String(term).replace(/^매물번호\s*/, '').replace(/번$/, '').replace(/^#/, '').trim();
+      if (!/^\d+$/.test(d)) return false;
+      return String(l.no).indexOf(d) >= 0;
+    }
+    if (scope === 'price') {
+      var p = String(term).replace(/,/g, '').replace(/(만|원|억|천)/g, '').trim();
+      if (/^\d+$/.test(p)) return l.priceNums.indexOf(parseInt(p, 10)) >= 0;
+      return l.priceKey.indexOf(String(term).replace(/,/g, '')) >= 0;
+    }
+    if (scope === 'pyeong') {
+      var m = String(term).replace(/,/g, '').match(/^(\d+(?:\.\d+)?)\s*(평)?$/);
+      if (m) {
+        var v = parseFloat(m[1]);
+        for (var k = 0; k < l.pyeongNums.length; k++) {
+          var pv = l.pyeongNums[k];
+          if (m[2] || m[1].indexOf('.') >= 0) { if (Math.abs(pv - v) < 0.5) return true; }
+          else if (Math.floor(pv) === v || Math.round(pv) === v) return true;
+        }
+        return false;
+      }
+      return l.pyeongKey.indexOf(String(term)) >= 0;
+    }
+    if (scope === 'cond') {
+      return l.featKey.indexOf(String(term)) >= 0;
+    }
+    var tn = numFromTerm(term);
+    if (tn !== null) return l.no === tn;
+    if (l.key.indexOf(term) >= 0) return true;
+    if (/[0-9]/.test(term) && l.keyPlain.indexOf(String(term).replace(/,/g, '')) >= 0) return true;
+    return false;
+  }
   function filtered() {
-    var terms = state.q ? norm(state.q).split(' ').filter(Boolean) : [];
+    var whole = state.scope === 'no' || state.scope === 'price' || state.scope === 'pyeong';
+    var terms = state.q ? (whole ? [norm(state.q)] : norm(state.q).split(' ').filter(Boolean)) : [];
     return LIST.filter(function (l) {
       if (state.area >= 0 && l.area !== state.area) return false;
       if (state.type && !(l.mask & state.type)) return false;
       for (var i = 0; i < terms.length; i++) {
-        if (l.key.indexOf(terms[i]) < 0) return false;
+        if (!matchQuery(l, terms[i], state.scope)) return false;
       }
       return true;
     });
@@ -952,9 +1048,9 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       st = '<span class="c-status ' + cls + '">' + esc(l.status) + '</span>';
     }
     var addr = l.lotShort + (l.building ? ' · ' + l.building : '');
-    return '<article class="card" data-id="' + esc(l.id) + '" tabindex="0" role="button" aria-label="' + esc(l.id + ' ' + l.title + ' 상세 보기') + '">' +
+    return '<article class="card" data-id="' + esc(l.id) + '" data-no="' + l.no + '" tabindex="0" role="button" aria-label="' + esc(l.noLabel + ' ' + l.title + ' 상세 보기') + '">' +
       '<div class="c-thumb"><img src="assets/' + esc(l.id) + '.jpg" alt="' + esc(l.title) + ' 3D 실측 모형" loading="lazy" width="640" height="480"></div>' +
-      '<div class="c-top"><span class="code">' + esc(l.id) + '</span><span class="cat cat-' + l.cat + '">' + CAT_NAMES[l.cat] + '</span></div>' +
+      '<div class="c-top"><span class="code">' + esc(l.noLabel) + '</span><span class="cat cat-' + l.cat + '">' + CAT_NAMES[l.cat] + '</span></div>' +
       '<h3 class="c-title">' + esc(l.title) + '</h3>' +
       '<p class="c-addr">' + esc(addr) + '</p>' +
       '<p class="c-price">' + esc(l.priceMain) + '</p>' +
@@ -996,7 +1092,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     var txt = '매물 <b>' + list.length + '</b>건 · 복대동 1층 상가 실측 11곳';
     if (state.area >= 0) txt += ' · ' + AREA_NAMES[state.area];
     if (state.type) txt += ' · ' + CAT_NAMES[state.type];
-    if (state.q.trim()) txt += " · ‘" + esc(state.q.trim()) + "’ 검색";
+    if (state.q.trim()) txt += " · ‘" + esc(state.q.trim()) + "’ " + (state.scope !== 'all' ? SCOPES[state.scope].label + ' 검색' : '검색');
     resLine.innerHTML = txt;
 
     var dirty = state.area >= 0 || state.type !== 0 || state.q.trim() !== '';
@@ -1015,8 +1111,8 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     var pg = Math.floor(idx / PAGE_SIZE) + 1;
     if (pg !== state.page) { state.page = pg; render(); }
 
-    document.getElementById('sCode').textContent = l.id;
-    document.getElementById('sTitle').textContent = l.title;
+    document.getElementById('sCode').textContent = l.noLabel;
+    document.getElementById('sTitle').textContent = l.noLabel + ' · ' + l.title;
 
     var b = '';
     catsOf(l.mask).forEach(function (bit) { b += '<span class="badge cat-' + bit + '">' + CAT_NAMES[bit] + '</span>'; });
@@ -1355,6 +1451,17 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     window.scrollTo(0, 0);
   });
 
+  function applyScope() {
+    var sc = qScope.value;
+    state.scope = SCOPES[sc] ? sc : 'all';
+    var cfg = SCOPES[state.scope];
+    qEl.placeholder = cfg.ph;
+    qEl.setAttribute('inputmode', cfg.im);
+    qEl.setAttribute('title', cfg.ph);
+    state.page = 1;
+    render();
+  }
+  qScope.addEventListener('change', applyScope);
   qEl.addEventListener('input', function () {
     state.q = qEl.value;
     state.page = 1;
@@ -1362,6 +1469,23 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     clearTimeout(searchTimer);
     searchTimer = setTimeout(render, 60);
   });
+  /* 정확히 일치하는 매물번호(100~110 / 매물번호 101) 입력 후 Enter → 해당 매물 상세 시트 바로 열기 */
+  function openNumberQuery() {
+    if (state.scope !== 'all' && state.scope !== 'no') return false;
+    var n = numFromTerm(norm(qEl.value).replace(/^#/, ''));
+    if (n === null || !BY_NO[n]) return false;
+    var l = BY_NO[n];
+    clearTimeout(searchTimer);
+    state.area = -1; state.type = 0; state.page = 1; state.q = qEl.value.trim();
+    qClear.hidden = !qEl.value;
+    render();
+    if (sheet.hidden || curIdx < 0 || !curList[curIdx] || curList[curIdx].id !== l.id) openById(l.id);
+    return true;
+  }
+  qEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing && openNumberQuery()) e.preventDefault();
+  });
+  qEl.addEventListener('search', function () { openNumberQuery(); });
   qClear.addEventListener('click', function () {
     qEl.value = ''; state.q = ''; state.page = 1; qClear.hidden = true; render(); qEl.focus();
   });
@@ -1377,8 +1501,10 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     window.scrollTo(0, 0);
   });
   function resetAll() {
-    state.area = -1; state.type = 0; state.q = ''; state.page = 1;
+    state.area = -1; state.type = 0; state.q = ''; state.page = 1; state.scope = 'all';
+    if (qScope) qScope.value = 'all';
     qEl.value = ''; qClear.hidden = true;
+    if (typeof applyScope === 'function') { var c = SCOPES.all; qEl.placeholder = c.ph; qEl.setAttribute('inputmode', c.im); qEl.setAttribute('title', c.ph); }
     render();
   }
   resetBtn.addEventListener('click', function () { resetAll(); window.scrollTo(0, 0); });
@@ -1439,8 +1565,8 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       var sp = new URLSearchParams(location.search);
       q = String(sp.get('p') || sp.get('id') || '').trim();
     } catch (e2) {}
-    var id = (h || q).toLowerCase();
-    if (id && BY_ID[id]) {
+    var id = resolveListingId(h) || resolveListingId(q);
+    if (id) {
       openById(id, { focusCompare: true });
     }
   })();
@@ -2156,7 +2282,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     }
 
     /* 헤더 */
-    $('v3dCode').textContent = listing ? listing.id : sc.id;
+    $('v3dCode').textContent = listing ? listing.noLabel : sc.id;
     $('v3dTitle').textContent = listing ? listing.title : '3D 공간 뷰어';
     var meta = [];
     if (listing) {

@@ -1,0 +1,12 @@
+{
+  "name": "명당 부동산",
+  "short_name": "명당부동산",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#0F3A2B",
+  "background_color": "#0F3A2B",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
