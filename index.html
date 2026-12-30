@@ -493,8 +493,28 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 .ch-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:38px;padding:7px 4px;border-radius:10px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;text-decoration:none;color:#E4EEE9;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);white-space:nowrap;transition:background .12s,border-color .12s}
 .ch-btn b{display:inline-grid;place-items:center;width:17px;height:17px;flex:none;border-radius:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#EAD6A9;font-size:10px;font-weight:800;line-height:1}
 .ch-btn:hover{background:rgba(255,255,255,.10);border-color:rgba(226,196,134,.48);transform:none;filter:none}
+/* (2026-12-30) 헤더 채널 버튼 바로 위: 전화&문자상담 010-6727-6249 (전화 tel: · 문자 sms: 두 링크) */
+.h-quick-r{display:grid;gap:7px;min-width:0}
+.h-contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch;min-width:0}
+.h-contact-call{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:42px;padding:8px 8px;border-radius:11px;background:linear-gradient(180deg,rgba(231,193,114,.18) 0%,rgba(231,193,114,.055) 100%);border:1px solid rgba(226,196,134,.66);color:#F3E3C2;font-weight:800;font-size:13.5px;letter-spacing:.005em;text-decoration:none;white-space:nowrap;box-shadow:none}
+.h-contact-call b{font-weight:800;color:#FCF3DE;letter-spacing:.015em}
+.h-contact-call .h-ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:rgba(231,193,114,.14);border:1px solid rgba(226,196,134,.55);font-size:11px;color:#F0DCA8;line-height:1}
+.h-contact-call:hover{background:linear-gradient(180deg,rgba(231,193,114,.26) 0%,rgba(231,193,114,.10) 100%);filter:none}
+.h-contact-call:active{transform:scale(.995)}
+.h-contact-sms{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:8px 11px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(226,196,134,.42);color:#F3E3C2;font-size:12.5px;font-weight:800;letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:none}
+.h-contact-sms .h-ic{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;border:1px solid rgba(226,196,134,.45);font-size:11px;color:#F0DCA8;line-height:1}
+.h-contact-sms:hover{background:rgba(255,255,255,.12);filter:none}
+.h-contact-sms:active{transform:scale(.995)}
+@media (max-width:380px){
+  .h-contact-call{font-size:12.5px;gap:5px;padding:8px 5px}
+  .h-contact-sms{padding:8px 9px;font-size:11.5px;gap:3px}
+}
 @media (min-width:720px){
   .h-quick{grid-template-columns:minmax(200px,260px) minmax(0,420px);gap:8px;align-items:stretch}
+  .h-quick>.h-call{align-self:center}
+  .h-quick-r{gap:8px}
+  .h-contact-call,.h-contact-sms{min-height:44px}
+  .h-contact-call{font-size:14px;padding:8px 10px}
   .channels{gap:8px}
   .ch-btn{min-height:44px;font-size:13px}
 }
@@ -594,11 +614,17 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     </div>
     <div class="h-quick">
       <a class="h-call" href="tel:043-266-6249"><span class="h-ic" aria-hidden="true">☎</span> 전화 상담 <b>043-266-6249</b></a>
-      <nav class="channels" aria-label="명당 부동산 홍보 채널">
-        <a class="ch-btn" href="https://blog.naver.com/myungdangestate" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그"><b aria-hidden="true">N</b>블로그</a>
-        <a class="ch-btn" href="https://www.youtube.com/@%EC%B2%AD%EC%A3%BC%EB%AA%85%EB%8B%B9%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener noreferrer" aria-label="유튜브 명당TV"><b aria-hidden="true">▶</b>유튜브</a>
-        <a class="ch-btn" href="https://www.instagram.com/myungdang_pro/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @myungdang_pro"><b aria-hidden="true">◎</b>인스타</a>
-      </nav>
+      <div class="h-quick-r">
+        <div class="h-contact" role="group" aria-label="전화·문자 상담 010-6727-6249">
+          <a class="h-contact-call" href="tel:010-6727-6249"><span class="h-ic" aria-hidden="true">☎</span> 전화&amp;문자상담 <b>010-6727-6249</b></a>
+          <a class="h-contact-sms" href="sms:010-6727-6249" aria-label="010-6727-6249 문자 상담"><span class="h-ic" aria-hidden="true">✉</span> 문자</a>
+        </div>
+        <nav class="channels" aria-label="명당 부동산 홍보 채널">
+          <a class="ch-btn" href="https://blog.naver.com/myungdangestate" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그"><b aria-hidden="true">N</b>블로그</a>
+          <a class="ch-btn" href="https://www.youtube.com/@%EC%B2%AD%EC%A3%BC%EB%AA%85%EB%8B%B9%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener noreferrer" aria-label="유튜브 명당TV"><b aria-hidden="true">▶</b>유튜브</a>
+          <a class="ch-btn" href="https://www.instagram.com/myungdang_pro/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @myungdang_pro"><b aria-hidden="true">◎</b>인스타</a>
+        </nav>
+      </div>
     </div>
   </div>
 </header>
