@@ -156,7 +156,10 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 .s-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .s-top .code{font-size:13px;padding:3px 8px}
 .s-lock{font-size:11px;font-weight:800;color:var(--gold-tx);background:var(--gold-bg);border:1px solid rgba(176,122,30,.35);padding:2px 8px;border-radius:999px;white-space:nowrap}
-.s-close{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--quiet);min-height:34px}
+.s-close{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;color:var(--quiet);min-height:34px;white-space:nowrap}
+.s-acts{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.s-copy{border:1px solid rgba(11,74,59,.32);background:var(--key-soft);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;color:var(--key2);min-height:34px;white-space:nowrap;letter-spacing:-.01em}
+.s-copy:active{transform:scale(.97)}
 #sTitle{margin:8px 0 0;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
 .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .badge{font-size:11.5px;font-weight:800;padding:2.5px 9px;border-radius:999px;white-space:nowrap}
@@ -502,6 +505,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 .links.links-3{grid-template-columns:repeat(3,1fr)}
 .lbtn.call{background:var(--key);color:#fff}
 .lbtn.call2{background:#1E3A5F;color:#fff}
+.lbtn.sms{grid-column:1/-1;background:var(--card);color:var(--key);border:1.5px solid var(--key)}
 .box.consult{border:1px solid rgba(176,122,30,.35);background:var(--gold-bg)}
 .box.consult h3{color:var(--gold-tx)}
 .box.consult h3::before{background:var(--gold-tx)}
@@ -516,6 +520,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
 .cta-actions{display:flex;flex-direction:column;gap:7px;flex:none}
 .cta-call{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;background:var(--gold-bright);color:#2A1B00;font-size:14.5px;font-weight:800;text-decoration:none;white-space:nowrap}
 .cta-call.cta-mobile{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.cta-call.cta-sms{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.30);font-size:13.5px}
 .cta-call:hover{filter:brightness(1.06)}
 .foot-legal p{margin:2px 0}
 .foot-legal a,.foot-channels a{color:var(--key2);font-weight:700;text-decoration:none}
@@ -624,6 +629,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     <div class="cta-actions">
       <a class="cta-call" href="tel:043-266-6249"><span aria-hidden="true">☎</span> 043-266-6249</a>
       <a class="cta-call cta-mobile" href="tel:010-6727-6249"><span aria-hidden="true">📱</span> 010-6727-6249</a>
+      <a class="cta-call cta-sms" id="ctaSms" href="sms:010-6727-6249"><span aria-hidden="true">✉</span> 문자 문의</a>
     </div>
   </section>
   <footer class="foot">
@@ -651,7 +657,10 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       <div class="s-top">
         <span class="code" id="sCode"></span>
         <span class="s-lock">명당공인중개사사무소</span>
-        <button type="button" class="s-close" id="sClose" aria-label="상세 닫기">✕ 닫기</button>
+        <span class="s-acts">
+          <button type="button" class="s-copy" id="sCopyLink" aria-label="이 매물 직통 링크 복사">🔗 이 매물 링크 복사</button>
+          <button type="button" class="s-close" id="sClose" aria-label="상세 닫기">✕ 닫기</button>
+        </span>
       </div>
       <h2 id="sTitle"></h2>
       <div class="badges" id="sBadges"></div>
@@ -814,6 +823,47 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   var toastTimer = null;
   var searchTimer = null;
 
+  /* =========================================================
+     2-1) UTM 채널 인식 — 브라우저 sessionStorage에만 임시 기억
+     (쿠키·외부 트래커·서버 전송 0건 · 문자 문의 prefill 끝에 (문의경로: …)만 붙인다)
+     ========================================================= */
+  var CHANNEL_KEY = 'md_channel';
+  var CHANNEL_LABEL = { insta: '인스타', instagram: '인스타', ig: '인스타', blog: '블로그', naver: '블로그', naverblog: '블로그', youtube: '유튜브', yt: '유튜브', shorts: '유튜브', qr: 'QR' };
+  function cleanSource(v) { return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20); }
+  function sourceLabel(src) { var s = cleanSource(src); return s ? (CHANNEL_LABEL[s] || s) : ''; }
+  var CHANNEL = (function () {
+    var src = '';
+    try { src = cleanSource((new URLSearchParams(location.search)).get('utm_source')); } catch (e) {}
+    if (src) {
+      try { sessionStorage.setItem(CHANNEL_KEY, src); } catch (e2) {}
+      return src;
+    }
+    try { return cleanSource(sessionStorage.getItem(CHANNEL_KEY)); } catch (e3) { return ''; }
+  })();
+
+  /* 주소창의 p·id만 정리하고 utm_source 등 기존 쿼리는 그대로 유지 */
+  function cleanSearch() {
+    try {
+      var sp = new URLSearchParams(location.search);
+      sp.delete('p'); sp.delete('id');
+      var qs = sp.toString();
+      return qs ? '?' + qs : '';
+    } catch (e) { return location.search || ''; }
+  }
+  function urlWithId(id) {
+    return location.pathname + cleanSearch() + (id ? '#' + encodeURIComponent(id) : '');
+  }
+  function directLink(id) {
+    return location.origin + location.pathname + cleanSearch() + '#' + encodeURIComponent(id);
+  }
+  function smsBodyFor(l) {
+    var lb = sourceLabel(CHANNEL);
+    var body = '안녕하세요! ' + (l ? l.title : '복대동 1층 상가') + ' 문의드립니다.';
+    if (lb) body += ' (문의경로: ' + lb + ')';
+    return body;
+  }
+  function smsHrefFor(l) { return 'sms:010-6727-6249?body=' + encodeURIComponent(smsBodyFor(l)); }
+
   function toast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
@@ -931,7 +981,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   /* =========================================================
      5) 상세 시트
      ========================================================= */
-  function openSheet(idx) {
+  function openSheet(idx, opts) {
     if (idx < 0 || idx >= curList.length) return;
     curIdx = idx;
     var l = curList[idx];
@@ -1091,7 +1141,9 @@ main.wrap{padding-top:12px;padding-bottom:40px}
       '<div class="consult-btns">' +
       '<a class="lbtn call" href="tel:043-266-6249">☎ 043-266-6249</a>' +
       '<a class="lbtn call2" href="tel:010-6727-6249">📱 010-6727-6249</a>' +
+      '<a class="lbtn sms" id="sSms" href="' + esc(smsHrefFor(l)) + '">✉ 문자 문의</a>' +
       '</div>' +
+      (sourceLabel(CHANNEL) ? '<p class="copy-note" id="sChannelNote">문의경로: ' + esc(sourceLabel(CHANNEL)) + ' (문자 문의에 자동으로 붙습니다)</p>' : '') +
       '<p class="copy-note">이 매물의 실측 치수·조건은 2026-12-27~28 현장 확인 기준이며, 상담 시 최신 조건을 다시 확인해 드립니다.</p>' +
       '</section>';
 
@@ -1198,7 +1250,18 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     scrim.hidden = false;
     document.body.classList.add('lock');
     sBody.scrollTop = 0;
-    try { history.replaceState(null, '', '#' + l.id); } catch (e) {}
+    try { history.replaceState(null, '', urlWithId(l.id)); } catch (e) {}
+    if (opts && opts.focusCompare) {
+      /* 직통 링크로 열면 기본 탭 ⇄ 드래그 비교가 바로 보이도록 그 위치로 이동 */
+      var dtab = sBody.querySelector('.pc-tab[data-pc-tab="drag"]');
+      if (dtab) dtab.click();
+      var pbEl = document.getElementById('photoBox');
+      if (pbEl) {
+        var off = pbEl.getBoundingClientRect().top - sBody.getBoundingClientRect().top;
+        if (off > 0) sBody.scrollTop = sBody.scrollTop + off - 6;
+      }
+    }
+    document.getElementById('sCopyLink').setAttribute('aria-label', l.title + ' 직통 링크 복사');
     document.getElementById('sClose').focus();
   }
 
@@ -1211,15 +1274,39 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     scrim.hidden = true;
     document.body.classList.remove('lock');
     curIdx = -1;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(null, '', urlWithId(null)); } catch (e) {}
     var back = (lastFocus && document.body.contains(lastFocus)) ? lastFocus : (id ? grid.querySelector('[data-id="' + id + '"]') : null);
     if (back && back.focus) { try { back.focus(); } catch (e) {} }
   }
 
-  function openById(id) {
+  function openById(id, opts) {
     for (var i = 0; i < curList.length; i++) {
-      if (curList[i].id === id) { openSheet(i); return; }
+      if (curList[i].id === id) { openSheet(i, opts); return; }
     }
+  }
+
+  /* 상세 시트 헤더의 🔗 이 매물 링크 복사 — 깔끔한 직통 링크(현재 utm_source 유지 · p·id 제거) */
+  function copyCurrentLink() {
+    if (curIdx < 0 || !curList[curIdx]) return;
+    var url = directLink(curList[curIdx].id);
+    function done(ok) { toast(ok ? '🔗 직통 링크를 복사했어요' : '링크 복사에 실패했어요. 주소창의 주소를 길게 눌러 복사해 주세요'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, url.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(!!ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { done(true); }, fallback);
+      } else fallback();
+    } catch (e2) { fallback(); }
   }
 
   /* =========================================================
@@ -1283,6 +1370,7 @@ main.wrap{padding-top:12px;padding-bottom:40px}
   });
 
   document.getElementById('sClose').addEventListener('click', closeSheet);
+  document.getElementById('sCopyLink').addEventListener('click', copyCurrentLink);
   scrim.addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !sheet.hidden) {
@@ -1314,13 +1402,22 @@ main.wrap{padding-top:12px;padding-bottom:40px}
     curList: function () { return curList; }
   };
 
-  /* 해시로 바로 열기 (#bokdae-01 등 · 태블릿 즐겨찾기용) */
-  try {
-    var hId = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (hId && BY_ID[hId]) {
-      openById(hId);
+  /* 직통 링크로 바로 열기 — #bokdae-01 또는 ?p=bokdae-01 / ?id=bokdae-01
+     (있는 매물이면 상세 시트+⇄ 드래그 비교를 바로 열고, 없는·비공개 코드는 아무 일 없이 메인 목록 표시) */
+  (function openFromDeepLink() {
+    var cta = document.getElementById('ctaSms');
+    if (cta) cta.setAttribute('href', smsHrefFor(null));
+    var h = '', q = '';
+    try { h = decodeURIComponent(location.hash.replace(/^#/, '')).trim(); } catch (e) { h = ''; }
+    try {
+      var sp = new URLSearchParams(location.search);
+      q = String(sp.get('p') || sp.get('id') || '').trim();
+    } catch (e2) {}
+    var id = (h || q).toLowerCase();
+    if (id && BY_ID[id]) {
+      openById(id, { focusCompare: true });
     }
-  } catch (e) {}
+  })();
 })();
 </script>
 <script type="text/javascript">/* =========================================================
