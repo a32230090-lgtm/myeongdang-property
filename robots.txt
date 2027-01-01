@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://a32230090-lgtm.github.io/myeongdang-property/sitemap.xml
+Sitemap: https://myungdangestate.github.io/sitemap.xml
