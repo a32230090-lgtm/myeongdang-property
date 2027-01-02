@@ -942,7 +942,7 @@ main.wrap{padding-top:12px;padding-bottom:108px}
   LIST.forEach(function (l, i) {
     l.no = 100 + i;
     l.noLabel = '매물번호 ' + l.no;
-    l.title = l.title.replace(/\s*\(bokdae-\d+\)/g, '');
+    l.title = l.title.replace(/\s*\(bokdae-[A-Za-z0-9-]+\)/g, '');
   });
   var BY_ID = {};
   var BY_NO = {};
