@@ -1617,8 +1617,8 @@ main.wrap{padding-top:12px;padding-bottom:108px}
             '<source src="reels/' + esc(l.id) + '.mp4" type="video/mp4">' +
             '이 브라우저에서는 영상을 재생할 수 없습니다. <a href="reels/' + esc(l.id) + '.mp4">릴스 영상 내려받기</a>' +
           '</video></div>' +
-          '<div class="pc-cap"><span class="pc-label">🎬 고객 공개용 감성 릴스</span><span class="pc-count">세로 9:16 · 11.5초 · 720×1280</span></div>' +
-          '<p class="pc-note">※ 실제 현장 사진에서 가상 인테리어 시안으로 부드럽게 변하는 11.5초 세로 영상입니다. 상세 위치·건물명·호수는 표기하지 않았습니다.</p>' +
+          '<div class="pc-cap"><span class="pc-label">🎬 고객 공개용 감성 릴스</span><span class="pc-count" id="pcReelMeta">세로 9:16 · 720×1280</span></div>' +
+          '<p class="pc-note">※ 고객 공개용 세로 9:16 릴스 영상입니다. 상세 위치·건물명·호수는 표기하지 않았습니다.</p>' +
         '</div>' : '') +
         '';
     } else {
@@ -1765,6 +1765,15 @@ main.wrap{padding-top:12px;padding-bottom:108px}
       }
       var o3d = document.getElementById('pcOpen3d');
       if (o3d) o3d.addEventListener('click', function () { if (window.__v3d) window.__v3d.open(l.id); });
+      var rv0 = document.getElementById('pcReel');
+      if (rv0) {
+        var syncReelMeta = function () {
+          var mt = document.getElementById('pcReelMeta');
+          if (mt && isFinite(rv0.duration)) mt.textContent = '세로 9:16 · ' + (Math.round(rv0.duration * 10) / 10) + '초 · ' + rv0.videoWidth + '×' + rv0.videoHeight;
+        };
+        rv0.addEventListener('loadedmetadata', syncReelMeta);
+        if (rv0.readyState >= 1) syncReelMeta();
+      }
       if (ph.length) showPhoto(0);
     })();
 
