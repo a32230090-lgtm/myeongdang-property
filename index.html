@@ -1118,7 +1118,7 @@ main.wrap{padding-top:12px;padding-bottom:108px}
      (쿠키·외부 트래커·서버 전송 0건 · 문자 문의 prefill 끝에 (문의경로: …)만 붙인다)
      ========================================================= */
   var CHANNEL_KEY = 'md_channel';
-  var CHANNEL_LABEL = { insta: '인스타', instagram: '인스타', ig: '인스타', blog: '블로그', naver: '블로그', naverblog: '블로그', youtube: '유튜브', yt: '유튜브', shorts: '유튜브', qr: 'QR' };
+  var CHANNEL_LABEL = { insta: '인스타', instagram: '인스타', ig: '인스타', blog: '블로그', naver: '블로그', naverblog: '블로그', youtube: '유튜브', yt: '유튜브', shorts: '유튜브', qr: 'QR', daangn: '당근', daangn_biz: '당근', daangn_business: '당근', karrot: '당근', place: '네이버플레이스', naver_place: '네이버플레이스', naverplace: '네이버플레이스', smartplace: '네이버플레이스', smart_place: '네이버플레이스' };
   function cleanSource(v) { return String(v == null ? '' : v).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20); }
   function sourceLabel(src) { var s = cleanSource(src); return s ? (CHANNEL_LABEL[s] || s) : ''; }
   var CHANNEL = (function () {
